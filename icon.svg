@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lyrica">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c9cff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".28" cy=".18" r=".85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="#0b0f18"/>
+  <rect x="22" y="22" width="468" height="468" rx="100" fill="url(#bg)"/>
+  <rect x="22" y="22" width="468" height="468" rx="100" fill="url(#glow)"/>
+  <path d="M168 132h56v224h130v50H168z" fill="#0a0d16"/>
+  <path d="M168 132h56v224h64v50h-120z" fill="#0a0d16" opacity=".22"/>
+  <path d="M372 92l8.5 22.5L403 123l-22.5 8.5L372 154l-8.5-22.5L341 123l22.5-8.5z" fill="#eef1ff" opacity=".92"/>
+</svg>

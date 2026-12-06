@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="tr" data-theme="dark" data-accent="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090f" id="metaTheme">
+<meta name="description" content="Lyrica — YKS 2027 tıp hedefi için kişisel çalışma koçu, odak takibi ve yapay zekâ asistanı.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lyrica">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Lyrica · YKS 2027 Tıp Koçu</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="./styles.css?v=4.0.0">
+<script>
+/* Tema, ilk boyamadan önce uygulanır. */
+(function(){
+  try{
+    var ui=JSON.parse(localStorage.getItem('lyrica_ui')||'{}');
+    var h=document.documentElement;
+    var tema=ui.tema||'sistem';
+    var koyu=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+    h.dataset.theme=tema==='sistem'?koyu:tema;
+    h.dataset.accent=ui.vurgu||'aurora';
+    h.dataset.font=ui.yazi||'normal';
+    h.dataset.motion=ui.hareket===false?'off':'on';
+    var m=document.getElementById('metaTheme');
+    if(m)m.content=h.dataset.theme==='light'?'#f2f3f8':'#07090f';
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<!-- ============ İKON SETİ ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v13H8a4 4 0 0 1-4-4Z"/><path d="M4 17a4 4 0 0 1 4-4h10"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 6.5A5 5 0 0 0 7 4H3v15h4a5 5 0 0 1 5 2.5A5 5 0 0 1 17 19h4V4h-4a5 5 0 0 0-5 2.5Z"/><path d="M12 6.5V21"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 20v-7M12 20V5M18 20v-10"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4Z"/><path d="M15 21v-5h5M8 8h8M8 12h5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8ZM5 3l.6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19a5 5 0 0 0 .5-9.9A7 7 0 0 0 4.6 10 4.5 4.5 0 0 0 6 19Z"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M22 17.5a5 5 0 0 0-4-8.4A7 7 0 0 0 8.2 5.5M2 2l20 20M5.8 8.6A4.5 4.5 0 0 0 6 19h11"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.8 3.5"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M9 10.8V4h6v6.8l2 3.2H7Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-2.4-1.2-4.4-3-6.5-.5 2-1.5 3-3 3.5C13.5 8.5 12.5 5 9 2c.5 4-4 6-4 11.5C5 19.2 7.6 22 12 22Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 21h14"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4h12l-2 4 2 4H4"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5Z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.8 17.8 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10.6 10.6 0 0 0 5.4-1.4M2 2l20 20M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-google" viewBox="0 0 24 24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.4 2.9-7.5Z"/><path d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22Z"/><path d="M6.4 13.8A6 6 0 0 1 6.1 12c0-.6.1-1.2.3-1.8V7.6H3A10 10 0 0 0 2 12c0 1.6.4 3.1 1 4.4Z"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.6l3.4 2.6C7.2 7.8 9.4 6 12 6Z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 2A3.5 3.5 0 0 0 6 5.5v.2A3.5 3.5 0 0 0 4 9c0 1 .4 1.9 1 2.5A3.5 3.5 0 0 0 6 18h.2A3.5 3.5 0 0 0 9.5 22c1.3 0 2.5-.7 3.2-1.8.7 1.1 1.9 1.8 3.2 1.8A3.5 3.5 0 0 0 19 18h.2a3.5 3.5 0 0 0 1-6.5c.6-.6 1-1.5 1-2.5a3.5 3.5 0 0 0-2-3.3v-.2A3.5 3.5 0 0 0 15.8 2c-1.3 0-2.5.7-3.2 1.8A3.7 3.7 0 0 0 9.5 2Z"/><path d="M12 6v12M8 9h.01M16 9h.01M8 15h.01M16 15h.01"/></symbol>
+<symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L7 22H2v-5Z"/><path d="m14 6 4 4M6 2v4M4 4h4M19 13v4M17 15h4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
+<symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.7-1.3M19 10v1a7 7 0 0 1-.8 3.3M5 10v1a7 7 0 0 0 11.3 5.5M12 18v4M8 22h8M2 2l20 20"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+</svg>
+
+<!-- ============ AÇILIŞ ============ -->
+<div id="splash" class="splash" role="status" aria-label="Lyrica açılıyor">
+  <div class="splash-inner">
+    <div class="splash-mark" aria-hidden="true">L</div>
+    <div class="splash-brand">Lyrica</div>
+    <div class="splash-tag">YKS 2027 · Tıp hedefi</div>
+    <p class="splash-quote" id="splashQuote">Beyaz önlüğe giden her gün, bugün attığın küçük adımla başlar.</p>
+    <div class="splash-count" id="splashCount"><span class="icon" data-ic="target"></span><b>Hedef</b> tıp</div>
+    <div class="splash-progress" aria-hidden="true"><i></i></div>
+    <div class="splash-foot" id="splashFoot">Hazırlanıyor</div>
+  </div>
+  <button class="splash-skip hide" id="splashSkip" type="button">Çevrimdışı devam et</button>
+</div>
+
+<!-- ============ GİRİŞ ============ -->
+<div id="auth" class="auth hide" aria-label="Giriş ekranı">
+  <aside class="auth-aside">
+    <div>
+      <div class="brand" style="padding:0">
+        <div class="logo-mark">L</div>
+        <div><div class="brand-name">Lyrica</div><div class="brand-tag">Tıp hedefi · 2027</div></div>
+      </div>
+      <div style="margin-top:clamp(40px,10vh,110px)">
+        <p class="auth-quote" id="authQuote">Bugün attığın adım, <em>yarınki hekim</em> olduğun günün ilk satırı.</p>
+        <p class="auth-note">Planın, netlerin, hataların ve koçun tek yerde. Verilerin cihazlar arasında güvenle eşitlenir.</p>
+        <div class="auth-stats">
+          <div class="auth-stat"><b id="authDays">—</b><span>Sınava kalan gün</span></div>
+          <div class="auth-stat"><b id="authStreak">—</b><span>Günlük seri</span></div>
+          <div class="auth-stat"><b id="authTarget">TIP</b><span>Hedef</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="text-xs muted">Lyrica senin çalışma alanın. Verilerin özel, hesabına bağlı ve yalnızca sana açık.</p>
+  </aside>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-logo only-mobile">
+        <div class="logo-mark">L</div>
+        <div><div class="brand-name">Lyrica</div><div class="brand-tag">YKS 2027 · Tıp</div></div>
+      </div>
+      <h1 class="auth-title" id="authTitle">Tekrar hoş geldin.</h1>
+      <p class="auth-sub" id="authSub">Kaldığın yerden devam et. Bugünü boş geçirmeyelim.</p>
+
+      <div class="verify-banner" id="verifyBanner">
+        <span class="icon" data-ic="mail"></span>
+        <div style="flex:1">E-posta adresin henüz doğrulanmadı. Doğrulama zorunlu değil ama hesabını korur.<div style="margin-top:6px"><button class="link-btn" id="verifySend" type="button">Doğrulama e-postası gönder</button></div></div>
+      </div>
+
+      <div class="segmented" id="authMode" role="tablist" aria-label="Giriş veya kayıt">
+        <button type="button" data-mode="login" class="active" role="tab" aria-selected="true">Giriş yap</button>
+        <button type="button" data-mode="register" role="tab" aria-selected="false">Kayıt ol</button>
+      </div>
+
+      <div class="auth-methods" id="authMethods" role="tablist" aria-label="Giriş yöntemi">
+        <button type="button" class="auth-method active" data-method="email"><span class="icon" data-ic="mail"></span>E-posta</button>
+        <button type="button" class="auth-method" data-method="username"><span class="icon" data-ic="user"></span>Kullanıcı adı</button>
+        <button type="button" class="auth-method" data-method="google"><span class="icon" data-ic="google"></span>Google</button>
+      </div>
+
+      <form class="auth-form" id="authForm" novalidate>
+        <div class="field" id="fieldEmail">
+          <label class="label" for="aEposta">E-posta</label>
+          <input type="email" id="aEposta" name="email" autocomplete="email" inputmode="email" placeholder="sen@ornek.com" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field hide" id="fieldUsername">
+          <label class="label" for="aKullanici">Kullanıcı adı</label>
+          <input type="text" id="aKullanici" name="username" autocomplete="username" placeholder="berk_42" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
+          <div class="field-hint">3–30 karakter · harf, rakam, _ veya -</div>
+        </div>
+        <div class="field">
+          <div class="between"><label class="label" for="aSifre">Şifre</label><button class="link-btn hide" id="forgotBtn" type="button">Şifremi unuttum</button></div>
+          <div class="input-wrap">
+            <input type="password" id="aSifre" name="password" autocomplete="current-password" placeholder="••••••••">
+            <button type="button" class="input-action" data-eye="aSifre" aria-label="Şifreyi göster"><span class="icon" data-ic="eye"></span></button>
+          </div>
+          <div class="password-strength hide" id="strength"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="field hide" id="fieldPassword2">
+          <label class="label" for="aSifre2">Şifre tekrar</label>
+          <div class="input-wrap">
+            <input type="password" id="aSifre2" name="password2" autocomplete="new-password" placeholder="••••••••">
+            <button type="button" class="input-action" data-eye="aSifre2" aria-label="Şifreyi göster"><span class="icon" data-ic="eye"></span></button>
+          </div>
+        </div>
+        <div class="auth-msg" id="authMsg" role="alert" aria-live="polite"></div>
+        <button class="btn btn-lg block" type="submit" id="authSubmit">Giriş yap <span class="icon" data-ic="arrow-right"></span></button>
+        <div class="auth-divider">veya</div>
+        <button class="btn btn-soft block" type="button" id="googleBtn"><span class="icon" data-ic="google"></span>Google ile devam et</button>
+        <input type="hidden" id="authMethod" value="email">
+      </form>
+
+      <form class="auth-form hide" id="resetForm" novalidate>
+        <div class="field">
+          <label class="label" for="resetEmail">Hesabındaki e-posta</label>
+          <input type="email" id="resetEmail" autocomplete="email" placeholder="sen@ornek.com">
+          <div class="field-hint">Güvenlik için, hesap varsa sıfırlama bağlantısı göndeririz.</div>
+        </div>
+        <div class="auth-msg" id="resetMsg" role="alert"></div>
+        <button class="btn block" type="submit" id="resetSubmit">Sıfırlama bağlantısı gönder</button>
+        <button class="btn btn-ghost block" type="button" id="resetBack">Girişe dön</button>
+      </form>
+
+      <div class="auth-divider">ya da</div>
+      <button class="btn btn-ghost block" type="button" id="guestBtn">Girişsiz devam et <span class="text-xs muted" style="font-weight:500">· sadece bu cihaz</span></button>
+      <div class="auth-tabs-note">Devam ederek verilerinin hesabına bağlı ve güvenli biçimde saklanmasını kabul ediyorsun. İstediğin an tüm verilerini dışa aktarabilir veya silebilirsin.</div>
+      <div class="auth-foot">Sorun mu var? <button class="link-btn" type="button" id="authHelp">Bağlantı sorunlarını gör</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ UYGULAMA ============ -->
+<div id="app" class="app hide">
+  <aside class="sidebar" aria-label="Ana menü">
+    <div class="brand">
+      <div class="logo-mark">L</div>
+      <div><div class="brand-name">Lyrica</div><div class="brand-tag">Tıp hedefi · 2027</div></div>
+    </div>
+    <div class="side-nav" id="sideNav"></div>
+    <div class="side-foot">
+      <div class="side-user">
+        <div class="avatar" id="sideAvatar">L</div>
+        <div style="min-width:0;flex:1"><div class="side-user-name" id="sideName">Misafir</div><div class="side-user-sub" id="sideSub">Yerel kullanıcı</div></div>
+        <button class="icon-btn sm" id="sideSettings" aria-label="Ayarlar" type="button"><span class="icon" data-ic="settings"></span></button>
+      </div>
+    </div>
+  </aside>
+  <div class="app-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-eyebrow" id="topEyebrow">Bugün</div>
+        <div class="topbar-title" id="topTitle">Merhaba</div>
+      </div>
+      <div class="topbar-actions">
+        <div id="syncChip" class="sync-chip ok" title="Senkron durumu"><i class="sync-dot"></i><span>Yerel</span></div>
+        <div class="countdown-chip" id="countdownChip" title="Sınava kalan süre"><span class="icon icon-sm" data-ic="target"></span><b>—</b><span>gün</span></div>
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Ara (Ctrl+K)"><span class="icon" data-ic="search"></span></button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Tema değiştir"><span class="icon" data-ic="sun"></span></button>
+        <button class="icon-btn" id="aiBtn" type="button" aria-label="Yapay zekâ koçunu aç"><span class="icon" data-ic="sparkles"></span></button>
+      </div>
+    </header>
+    <main class="view" id="view" tabindex="-1" aria-live="polite"></main>
+  </div>
+  <nav class="bottomnav" id="bottomNav" aria-label="Alt menü"><div class="bottomnav-inner" id="bottomNavInner"></div></nav>
+  <button class="fab" id="fab" type="button" aria-label="Hızlı ekle"><span class="icon icon-lg" data-ic="plus"></span></button>
+</div>
+
+<!-- ============ AI PANELİ ============ -->
+<section id="aiPanel" class="ai-panel" role="dialog" aria-modal="true" aria-label="Eko, yapay zekâ koçun" aria-hidden="true">
+  <div class="ai-head">
+    <div class="ai-avatar"><span class="icon icon-lg" data-ic="sparkles"></span></div>
+    <div style="min-width:0">
+      <div class="ai-head-name">Eko</div>
+      <div class="ai-head-sub"><i></i><span id="aiHeadSub">YKS koçun · çevrimiçi</span></div>
+    </div>
+    <div class="ai-head-actions">
+      <button class="icon-btn sm" id="aiHistoryBtn" type="button" aria-label="Sohbet geçmişi"><span class="icon" data-ic="list"></span></button>
+      <button class="icon-btn sm" id="aiNewBtn" type="button" aria-label="Yeni sohbet"><span class="icon" data-ic="plus"></span></button>
+      <button class="icon-btn sm" id="aiCloseBtn" type="button" aria-label="Kapat"><span class="icon" data-ic="x"></span></button>
+    </div>
+  </div>
+  <div class="ai-subbar" id="aiQuick"></div>
+  <div class="ai-body" id="aiBody"></div>
+</section>
+
+<!-- ============ KATMANLAR ============ -->
+<div class="overlay hide" id="overlay"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-head"><h2 id="sheetTitle">Pencere</h2><button class="icon-btn sm" id="sheetClose" type="button" aria-label="Kapat"><span class="icon" data-ic="x"></span></button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</div>
+
+<div id="searchModal" class="search-modal hide" role="dialog" aria-modal="true" aria-label="Arama">
+  <div class="search-box">
+    <div class="search-input-row">
+      <span class="icon" data-ic="search"></span>
+      <input class="search-input" id="searchInput" type="search" placeholder="Görev, konu, not, hata, sohbet ara…" autocomplete="off">
+      <button class="icon-btn sm" id="searchClose" type="button" aria-label="Kapat"><span class="icon" data-ic="x"></span></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-foot"><span class="kbd">Esc</span> kapat · <span class="kbd">Enter</span> ilk sonucu aç</div>
+  </div>
+</div>
+
+<div class="lightbox hide" id="lightbox"><img id="lightboxImg" alt="Fotoğraf"><button class="icon-btn" id="lightboxClose" type="button" aria-label="Kapat"><span class="icon" data-ic="x"></span></button></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="offline-bar" id="offlineBar"><span class="icon icon-sm" data-ic="cloud-off"></span> İnternet yok · verilerin güvende, bağlanınca eşitlenir</div>
+<div class="update-banner" id="updateBanner"><span class="icon icon-sm" data-ic="refresh"></span><span>Yeni sürüm hazır</span><button class="btn" id="updateNow" type="button">Yenile</button></div>
+<div class="install-banner hide" id="installBanner"><span class="icon" data-ic="download"></span><div class="ib-main"><b>Lyrica'yı telefonuna kur</b>Ana ekranda tam ekran, çevrimdışı açılır.</div><button class="btn btn-sm" id="installNow" type="button">Kur</button><button class="icon-btn sm" id="installDismiss" type="button" aria-label="Kapat"><span class="icon" data-ic="x"></span></button></div>
+<noscript><div style="position:fixed;inset:0;z-index:999;background:#07090f;color:#fff;display:grid;place-items:center;padding:30px;text-align:center">Lyrica'nın çalışması için tarayıcında JavaScript'i etkinleştirmen gerekiyor.</div></noscript>
+
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script defer src="./firebase-init.js?v=4.0.0"></script>
+<script defer src="./core.js?v=4.0.0"></script>
+<script defer src="./app.js?v=4.0.0"></script>
+<script defer src="./study.js?v=4.0.0"></script>
+<script defer src="./settings.js?v=4.0.0"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="./ai.js?v=4.0.0"></script>
+<script defer src="./auth-sync.js?v=4.0.0"></script>
+<script defer src="./pwa.js?v=4.0.0"></script>
+</body>
+</html>
