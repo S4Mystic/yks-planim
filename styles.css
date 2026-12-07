@@ -741,4 +741,22 @@ html[data-theme="light"] .diag{background:rgba(16,24,40,.04)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important}
+.mobile-menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:rgba(6,7,12,.92);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);color:var(--text)}
+html[data-theme="light"] .mobile-menu{background:rgba(248,249,253,.94)}
+.mobile-menu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.mobile-menu .menu-title{font-weight:700;font-size:16px}
+.menu-list{overflow:auto;flex:1;padding:10px}
+.menu-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;color:var(--text-2);font-size:14px;font-weight:600;border:1px solid transparent;background:rgba(255,255,255,.04)}
+.menu-item:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.menu-item .menu-icon,.menu-item .icon{width:18px;height:18px;color:var(--muted);flex:0 0 auto}
+.menu-label{flex:1;min-width:0;overflow:hidden}
+.menu-foot{padding:14px 18px;border-top:1px solid var(--line)}
+#menuBtn{display:none}
+@media (max-width:860px){
+  #menuBtn{display:inline-flex}
+  .bottomnav{display:none!important}
+}
+@media (min-width:861px){
+  .mobile-menu{display:none!important}
+}
 @media print{.sidebar,.topbar,.bottomnav,.fab,.ai-panel,.toasts{display:none!important}.app-main{margin:0;width:100%}.view{padding:0}}

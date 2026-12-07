@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Lyrica · YKS 2027 Tıp Koçu",
+  "name": "Lyrica · YKS 2027 Çalışma Koçu",
   "short_name": "Lyrica",
-  "description": "YKS 2027 tıp hedefi için akıllı çalışma planı, odak takibi, deneme analizi ve yapay zekâ koçu.",
+  "description": "Kişisel çalışma planı, odak takibi, deneme analizi ve yapay zekâ koçu.",
   "start_url": "./index.html#bugun",
   "scope": "./",
   "display": "standalone",
@@ -46,29 +46,6 @@
       "purpose": "any"
     }
   ],
-  "screenshots": [
-    {
-      "src": "./screenshots/mobile-bugun.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Bugün ekranı: günlük plan ve hedef özeti"
-    },
-    {
-      "src": "./screenshots/mobile-eko.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Eko: kişisel YKS koçu"
-    },
-    {
-      "src": "./screenshots/desktop-bugun.png",
-      "sizes": "1440x900",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Masaüstünde Lyrica"
-    }
-  ],
   "shortcuts": [
     {
       "name": "Bugün",
@@ -85,17 +62,17 @@
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Eko",
-      "short_name": "Eko",
+      "name": "Ecoli AI",
+      "short_name": "Ecoli AI",
       "description": "Yapay zekâ koçunu aç",
       "url": "./index.html#bugun?eko=1",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Odak",
-      "short_name": "Odak",
-      "description": "Odak zamanlayıcısını aç",
-      "url": "./index.html#odak",
+      "name": "Kronometre",
+      "short_name": "Kronometre",
+      "description": "Zamanlayıcıyı aç",
+      "url": "./index.html#kronometre",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     }
   ]

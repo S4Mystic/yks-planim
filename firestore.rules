@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Her kullanici sadece kendi 'users/{uid}/veri/*' altindaki belgelerine erisebilir.
+    // Misafir (local) kullanicinin Firebase auth'u yoktur, bu yuzden buraya yazamaz/okuyamaz.
+    match /users/{uid}/veri/{section=**} {
+      allow read, write: if request.auth != null
+                       && request.auth.uid == uid
+                       && request.resource.data.size <= 5 * 1024 * 1024;
+    }
+
+    // Digere kapsamli erisim yok.
+    match /users/{uid}/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

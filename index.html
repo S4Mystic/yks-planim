@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090f" id="metaTheme">
-<meta name="description" content="Lyrica — YKS 2027 tıp hedefi için kişisel çalışma koçu, odak takibi ve yapay zekâ asistanı.">
+<meta name="description" content="Lyrica — kişisel çalışma koçu, odak takibi ve yapay zekâ asistanı.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lyrica">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>Lyrica · YKS 2027 Tıp Koçu</title>
+<title>Lyrica · YKS 2027 Çalışma Koçu</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="icon" href="./icon-192.png" sizes="192x192">
@@ -120,9 +120,9 @@
   <div class="splash-inner">
     <div class="splash-mark" aria-hidden="true">L</div>
     <div class="splash-brand">Lyrica</div>
-    <div class="splash-tag">YKS 2027 · Tıp hedefi</div>
+    <div class="splash-tag">YKS 2027 · Hedef</div>
     <p class="splash-quote" id="splashQuote">Beyaz önlüğe giden her gün, bugün attığın küçük adımla başlar.</p>
-    <div class="splash-count" id="splashCount"><span class="icon" data-ic="target"></span><b>Hedef</b> tıp</div>
+    <div class="splash-count" id="splashCount"><span class="icon" data-ic="target"></span><b>Hedef</b></div>
     <div class="splash-progress" aria-hidden="true"><i></i></div>
     <div class="splash-foot" id="splashFoot">Hazırlanıyor</div>
   </div>
@@ -135,15 +135,15 @@
     <div>
       <div class="brand" style="padding:0">
         <div class="logo-mark">L</div>
-        <div><div class="brand-name">Lyrica</div><div class="brand-tag">Tıp hedefi · 2027</div></div>
+        <div><div class="brand-name">Lyrica</div><div class="brand-tag">Hedef · 2027</div></div>
       </div>
       <div style="margin-top:clamp(40px,10vh,110px)">
-        <p class="auth-quote" id="authQuote">Bugün attığın adım, <em>yarınki hekim</em> olduğun günün ilk satırı.</p>
+        <p class="auth-quote" id="authQuote">Bugün attığın adım, <em>hedefin</em> olduğun günün ilk satırı.</p>
         <p class="auth-note">Planın, netlerin, hataların ve koçun tek yerde. Verilerin cihazlar arasında güvenle eşitlenir.</p>
         <div class="auth-stats">
           <div class="auth-stat"><b id="authDays">—</b><span>Sınava kalan gün</span></div>
           <div class="auth-stat"><b id="authStreak">—</b><span>Günlük seri</span></div>
-          <div class="auth-stat"><b id="authTarget">TIP</b><span>Hedef</span></div>
+          <div class="auth-stat"><b id="authTarget">HEDEF</b><span>Hedef</span></div>
         </div>
       </div>
     </div>
@@ -153,7 +153,7 @@
     <div class="auth-card">
       <div class="auth-logo only-mobile">
         <div class="logo-mark">L</div>
-        <div><div class="brand-name">Lyrica</div><div class="brand-tag">YKS 2027 · Tıp</div></div>
+        <div><div class="brand-name">Lyrica</div><div class="brand-tag">YKS 2027</div></div>
       </div>
       <h1 class="auth-title" id="authTitle">Tekrar hoş geldin.</h1>
       <p class="auth-sub" id="authSub">Kaldığın yerden devam et. Bugünü boş geçirmeyelim.</p>
@@ -181,7 +181,7 @@
         </div>
         <div class="field hide" id="fieldUsername">
           <label class="label" for="aKullanici">Kullanıcı adı</label>
-          <input type="text" id="aKullanici" name="username" autocomplete="username" placeholder="berk_42" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
+          <input type="text" id="aKullanici" name="username" autocomplete="username" placeholder="kullanıcı adın" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
           <div class="field-hint">3–30 karakter · harf, rakam, _ veya -</div>
         </div>
         <div class="field">
@@ -230,7 +230,7 @@
   <aside class="sidebar" aria-label="Ana menü">
     <div class="brand">
       <div class="logo-mark">L</div>
-      <div><div class="brand-name">Lyrica</div><div class="brand-tag">Tıp hedefi · 2027</div></div>
+      <div><div class="brand-name">Lyrica</div><div class="brand-tag">Hedef · 2027</div></div>
     </div>
     <div class="side-nav" id="sideNav"></div>
     <div class="side-foot">
@@ -244,6 +244,7 @@
   <div class="app-main">
     <header class="topbar">
       <div class="topbar-left">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Bölümler menüsünü aç"><span class="icon" data-ic="menu"></span></button>
         <div class="topbar-eyebrow" id="topEyebrow">Bugün</div>
         <div class="topbar-title" id="topTitle">Merhaba</div>
       </div>
@@ -255,6 +256,10 @@
         <button class="icon-btn" id="aiBtn" type="button" aria-label="Yapay zekâ koçunu aç"><span class="icon" data-ic="sparkles"></span></button>
       </div>
     </header>
+    <nav class="mobile-menu hide" id="mobileMenu" role="menu" aria-label="Bölümler">
+      <div class="menu-head"><h3 class="menu-title">Bölümler</h3><button class="icon-btn sm" id="menuCloseBtn" type="button" aria-label="Kapat"><span class="icon" data-ic="x"></span></button></div>
+      <div class="menu-list" id="mobileMenuList"></div>
+    </nav>
     <main class="view" id="view" tabindex="-1" aria-live="polite"></main>
   </div>
   <nav class="bottomnav" id="bottomNav" aria-label="Alt menü"><div class="bottomnav-inner" id="bottomNavInner"></div></nav>
@@ -262,11 +267,11 @@
 </div>
 
 <!-- ============ AI PANELİ ============ -->
-<section id="aiPanel" class="ai-panel" role="dialog" aria-modal="true" aria-label="Eko, yapay zekâ koçun" aria-hidden="true">
+<section id="aiPanel" class="ai-panel" role="dialog" aria-modal="true" aria-label="Ecoli AI, yapay zekâ koçun" aria-hidden="true">
   <div class="ai-head">
     <div class="ai-avatar"><span class="icon icon-lg" data-ic="sparkles"></span></div>
     <div style="min-width:0">
-      <div class="ai-head-name">Eko</div>
+      <div class="ai-head-name">Ecoli AI</div>
       <div class="ai-head-sub"><i></i><span id="aiHeadSub">YKS koçun · çevrimiçi</span></div>
     </div>
     <div class="ai-head-actions">

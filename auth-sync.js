@@ -531,8 +531,13 @@
         return;
       }
       var val = stripSecretKeys(obj[k], k);
-      if (val !== undefined && val !== '') out[k] = val;
-      else if (val === '' && !/^(fotoUrl|foto|image|base64|data)$/i.test(k)) out[k] = val;
+      if (val === undefined || (typeof val === 'number' && isNaN(val))) {
+        // Firestore kabul etmeyen deger; atla.
+      } else if (val !== '') {
+        out[k] = val;
+      } else if (!/^(fotoUrl|foto|image|base64|data)$/i.test(k)) {
+        out[k] = val;
+      }
     });
     return out;
   }
@@ -575,9 +580,9 @@
   }
   function payload(sec) {
     var S = Ly.state;
-    if (sec.kind === 'profile') return { kayitlar: S.profil, u: safeTime(S.profil.u) || now() };
-    if (sec.kind === 'settings') return { kayitlar: S.ayar, u: safeTime(S.ayar.u) || now() };
-    if (sec.kind === 'konu') return { kayitlar: S.konuTakip || {}, u: safeTime(S.konuTakipU) || now() };
+    if (sec.kind === 'profile') return { kayitlar: stripSecretKeys(S.profil), u: safeTime(S.profil.u) || now() };
+    if (sec.kind === 'settings') return { kayitlar: stripSecretKeys(S.ayar), u: safeTime(S.ayar.u) || now() };
+    if (sec.kind === 'konu') return { kayitlar: stripSecretKeys(S.konuTakip || {}), u: safeTime(S.konuTakipU) || now() };
     if (sec.kind === 'program') {
       var pm = flattenProgram(S.program || {});
       return { kayitlar: pm, u: maxMapU(pm) || now() };

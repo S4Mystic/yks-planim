@@ -1,6 +1,6 @@
 /* ==========================================================================
    LYRICA 4 · Ayarlar
-   Profil, çalışma düzeni, görünüm, Eko, veri, hesap ve hakkında.
+   Profil, çalışma düzeni, görünüm, Ecoli AI, veri, hesap ve hakkında.
    ========================================================================== */
 (function () {
 'use strict';
@@ -9,7 +9,7 @@ Ly.settingsTabs = [
   { id: 'profil', title: 'Profil', icon: 'user' },
   { id: 'calisma', title: 'Çalışma', icon: 'timer' },
   { id: 'gorunum', title: 'Görünüm', icon: 'sun' },
-  { id: 'eko', title: 'Eko', icon: 'sparkles' },
+  { id: 'eko', title: 'Ecoli AI', icon: 'sparkles' },
   { id: 'veri', title: 'Veri', icon: 'database' },
   { id: 'hesap', title: 'Hesap', icon: 'shield' },
   { id: 'hakkinda', title: 'Hakkında', icon: 'info' }
@@ -232,11 +232,11 @@ Ly.settingsProfile = function () {
     '<form id="profileForm"><section class="card">' + Ly.cardHead('Profil', 'İsmin ve hedefin plan dilini kişiselleştirir.') +
       '<div class="grid grid-2"><div class="field"><label class="label" for="ayName">Adın</label><input id="ayName" name="name" maxlength="60" value="' + Ly.esc(p.ad || '') + '" placeholder="Adın"></div>' +
       '<div class="field"><label class="label" for="ayField">Alanın</label><select id="ayField" name="alan">' + ['SAY', 'EA', 'SÖZ', 'DİL'].map(a => '<option ' + (p.alan === a ? 'selected' : '') + '>' + a + '</option>').join('') + '</select></div></div>' +
-      '<div class="grid grid-2"><div class="field"><label class="label" for="ayUni">Hedef üniversite</label><input id="ayUni" name="uni" maxlength="90" value="' + Ly.esc(p.universite || '') + '" placeholder="Hacettepe Üniversitesi"></div><div class="field"><label class="label" for="ayDept">Hedef bölüm</label><input id="ayDept" name="dept" maxlength="90" value="' + Ly.esc(p.bolum || 'Tıp Fakültesi') + '"></div></div>' +
+      '<div class="grid grid-2"><div class="field"><label class="label" for="ayUni">Hedef üniversite</label><input id="ayUni" name="uni" maxlength="90" value="' + Ly.esc(p.universite || '') + '" placeholder="Üniversiten"></div><div class="field"><label class="label" for="ayDept">Hedef bölüm</label><input id="ayDept" name="dept" maxlength="90" value="' + Ly.esc(p.bolum || '') + '" placeholder="Bölümün"></div></div>' +
       '<div class="grid grid-3"><div class="field"><label class="label" for="ayExam">YKS tarihi</label><input id="ayExam" name="exam" type="date" value="' + Ly.esc(p.sinavTarihi || '2027-06-19') + '"></div><div class="field"><label class="label" for="ayRank">Hedef sıralama</label><input id="ayRank" name="rank" maxlength="20" value="' + Ly.esc(p.hedefSiralama || '') + '" placeholder="5.000"></div><div class="field"><label class="label" for="ayMotto">Motto</label><input id="ayMotto" name="motto" maxlength="160" value="' + Ly.esc(p.motto || '') + '" placeholder="Beyaz önlük için."></div></div>' +
       '<button class="btn" type="submit">' + Ly.icon('check') + 'Profili kaydet</button></section></form>' +
     '<div class="grid grid-2">' +
-      Ly.card('Sınav hedefleri', '<form id="goalMiniForm" class="stack"><div class="grid grid-2"><div class="field"><label class="label" for="ayTyt">TYT net hedefi</label><input id="ayTyt" name="tyt" type="number" min="0" max="120" step="0.5" value="' + Ly.esc(p.tytHedef || '') + '"></div><div class="field"><label class="label" for="ayAyt">AYT net hedefi</label><input id="ayAyt" name="ayt" type="number" min="0" max="120" step="0.5" value="' + Ly.esc(p.aytHedef || '') + '"></div></div><div class="grid grid-2"><div class="field"><label class="label" for="ayVideo">Günlük video</label><input id="ayVideo" name="video" type="number" min="1" max="20" value="' + Ly.esc(p.gunlukVideoHedef || 2) + '"></div><div class="field"><label class="label" for="ayMinute">Günlük dakika</label><input id="ayMinute" name="minute" type="number" min="0" max="900" step="15" value="' + Ly.esc(p.gunlukDakikaHedef || 240) + '"></div></div><button class="btn btn-soft" type="submit">Hedefleri kaydet</button></form>', {}) +
+      Ly.card('Sınav hedefleri', '<form id="goalMiniForm" class="stack"><div class="grid grid-2"><div class="field"><label class="label" for="ayTyt">TYT net hedefi</label><input id="ayTyt" name="tyt" type="number" min="0" max="120" step="0.5" value="' + Ly.esc(p.tytHedef || '') + '"></div><div class="field"><label class="label" for="ayAyt">AYT net hedefi</label><input id="ayAyt" name="ayt" type="number" min="0" max="120" step="0.5" value="' + Ly.esc(p.aytHedef || '') + '"></div></div><div class="grid grid-2"><div class="field"><label class="label" for="ayMinute">Günlük dakika hedefi</label><input id="ayMinute" name="minute" type="number" min="0" max="900" step="15" value="' + Ly.esc(p.gunlukDakikaHedef || 240) + '" placeholder="240"></div><div class="field"><label class="label" for="ayQuestion">Günlük soru hedefi</label><input id="ayQuestion" name="question" type="number" min="0" max="1000" value="' + Ly.esc(p.gunlukSoruHedef || 120) + '" placeholder="120"></div></div><button class="btn btn-soft" type="submit">Hedefleri kaydet</button></form>', {}) +
       Ly.card('Bugünkü durum', '<div class="health-metric"><div class="health-ico">' + Ly.icon('flame') + '</div><div><div class="health-val">' + Ly.streak() + ' gün</div><div class="health-lbl">çalışma serisi</div></div></div><div class="health-metric"><div class="health-ico">' + Ly.icon('target') + '</div><div><div class="health-val">' + Math.max(0, Ly.examCountdown()) + ' gün</div><div class="health-lbl">sınava kaldı</div></div></div><div class="health-metric"><div class="health-ico">' + Ly.icon('timer') + '</div><div><div class="health-val">' + Ly.minutes(Ly.todayMinutes() * 60) + '</div><div class="health-lbl">bugünkü odak</div></div></div><button class="btn btn-ghost btn-sm mt-3" type="button" data-go="hedef">Hedef sayfasını aç ' + Ly.icon('arrow-right', 'icon-sm') + '</button>', {}) +
     '</div></div>';
 };
@@ -249,11 +249,11 @@ Ly.settingsStudy = function () {
       '<form id="routineForm" class="row mt-3"><input id="routineInput" maxlength="40" placeholder="Yeni rutin: 20 paragraf…" aria-label="Yeni rutin"><button class="btn btn-soft btn-sm" type="submit">' + Ly.icon('plus', 'icon-sm') + 'Ekle</button></form></section>' +
     '<form id="studyForm"><section class="card">' + Ly.cardHead('Plan ve tempo', 'Lyrica’nın görevleri hangi sınırlar içinde planlayacağını belirle.') +
       '<div class="grid grid-2"><div class="field"><label class="label" for="ayStart">Gün başlangıcı</label><input id="ayStart" name="start" type="time" value="' + Ly.esc(a.gunBaslangic || '08:00') + '"></div><div class="field"><label class="label" for="ayEnd">Gün bitişi</label><input id="ayEnd" name="end" type="time" value="' + Ly.esc(a.gunBitis || '23:00') + '"></div></div>' +
-      '<div class="grid grid-2"><div class="field"><label class="label" for="ayHorizon">Plan ufku (gün)</label><input id="ayHorizon" name="horizon" type="number" min="7" max="60" value="' + (+a.planHorizon || 14) + '"><div class="field-hint">Kaynak videolarının kaç günlük plana bölüneceği.</div></div><div class="field"><label class="label" for="ayPomodoro">Odak süresi (dk)</label><select id="ayPomodoro" name="pomodoro">' + [15, 25, 40, 50, 60].map(n => '<option ' + ((+a.pomodoro || 25) === n ? 'selected' : '') + '>' + n + '</option>').join('') + '</select></div></div>' +
-      '<div class="setting">' + Ly.settingRow('Otomatik plan', 'Kaynak videoları ve program maddeleri görevlere otomatik dönüşsün.', '<label class="switch"><input type="checkbox" name="autoplan" ' + (a.otomatikPlan !== false ? 'checked' : '') + '><i></i></label>') + '</div>' +
-      Ly.settingRow('Hafta sonu çalış', 'Cumartesi ve pazar da plana dahil edilsin.', '<label class="switch"><input type="checkbox" name="weekend" ' + (a.haftaSonuCalis !== false ? 'checked' : '') + '><i></i></label>') +
-      '<div class="grid grid-3"><div class="field"><label class="label" for="ayDailyVideo">Günlük video hedefi</label><input id="ayDailyVideo" name="dailyvideo" type="number" min="1" max="20" value="' + (+Ly.state.profil.gunlukVideoHedef || 2) + '"></div><div class="field"><label class="label" for="ayDailyQuestion">Günlük soru hedefi</label><input id="ayDailyQuestion" name="dailyquestion" type="number" min="0" max="1000" value="' + (+Ly.state.profil.gunlukSoruHedef || 120) + '"></div><div class="field"><label class="label" for="ayDailyMinute">Günlük dakika</label><input id="ayDailyMinute" name="dailyminute" type="number" min="0" max="960" step="15" value="' + (+Ly.state.profil.gunlukDakikaHedef || 240) + '"></div></div>' +
-      '<button class="btn" type="submit">' + Ly.icon('check') + 'Çalışma ayarlarını kaydet</button></section></form>' +
+      '<div class="grid grid-2"><div class="field"><label class="label" for="ayDailyQuestion">Günlük soru hedefi</label><input id="ayDailyQuestion" name="dailyquestion" type="number" min="0" max="1000" value="' + (+Ly.state.profil.gunlukSoruHedef || 120) + '"></div><div class="field"><label class="label" for="ayDailyMinute">Günlük dakika hedefi</label><input id="ayDailyMinute" name="dailyminute" type="number" min="0" max="960" step="15" value="' + (+Ly.state.profil.gunlukDakikaHedef || 240) + '"></div></div>' +
+      '<button class="btn" type="submit">' + Ly.icon('check') + 'Calisma hedeflerini kaydet</button></section></form>' +
+      Ly.settingRow('Nefes molasi hatirlatmasi', 'Uzun seanslarda kisa nefes molasi onerilsin.', '<label class="switch"><input type="checkbox" data-toggle-setting="nefes" ' + (a.nefes !== false ? 'checked' : '') + '><i></i></label>') +
+      '<div class="setting">' + Ly.settingRow('Plani yenile', 'Kaynak videolari ve program maddelerinden gorevleri yeniden olustur. Mevcut tamamlananlar korunur.', '<button class="btn btn-soft btn-sm" type="button" data-rebuild-plan>' + Ly.icon('refresh', 'icon-sm') + 'Yenile</button>') + '</div></section>' +
+
     '<section class="card">' + Ly.cardHead('Ses ve odak', 'Odak seansı bittiğinde nazik bir zil çalsın.') +
       Ly.settingRow('Odak bitiş sesi', 'Seans hedefine ulaşınca üç notalı yumuşak bir uyarı.', '<label class="switch"><input type="checkbox" data-toggle-setting="odakSesi" ' + (a.odakSesi !== false ? 'checked' : '') + '><i></i></label>') +
       Ly.settingRow('Nefes molası hatırlatması', 'Uzun seanslarda kısa nefes molası önerilsin.', '<label class="switch"><input type="checkbox" data-toggle-setting="nefes" ' + (a.nefes !== false ? 'checked' : '') + '><i></i></label>') +
@@ -265,9 +265,9 @@ Ly.settingsStudy = function () {
 Ly.settingsLook = function () {
   const ui = Ly.theme.read();
   return '<div class="settings-section">' +
-    '<section class="card">' + Ly.cardHead('Tema', 'Sistem temasını takip et veya sabitle.') +
-      '<div class="segmented" style="margin-top:0">' + [['sistem', 'Sistem', 'monitor'], ['light', 'Açık', 'sun'], ['dark', 'Koyu', 'moon']].map(x => '<button type="button" class="' + (ui.tema === x[0] ? 'active' : '') + '" data-set-theme="' + x[0] + '">' + Ly.icon(x[2], 'icon-sm') + x[1] + '</button>').join('') + '</div>' +
-      '<p class="field-hint mt-3">Koyu tema gece çalışmalarında göz yorgunluğunu azaltır; açık tema gündüz daha yüksek kontrast verir.</p></section>' +
+
+
+
     '<section class="card">' + Ly.cardHead('Vurgu rengi', 'Motivasyonunu yükselten tonu seç.') +
       '<div class="accent-grid">' + Ly.accentList.map(a => '<button type="button" class="accent-swatch ' + (ui.vurgu === a.id ? 'active' : '') + '" data-set-accent="' + a.id + '" aria-label="' + Ly.esc(a.name) + ' vurgu rengi" aria-pressed="' + (ui.vurgu === a.id) + '"><i style="background:' + a.color + '"></i><span>' + Ly.esc(a.name) + '</span></button>').join('') + '</div></section>' +
     '<section class="card">' + Ly.cardHead('Yazı boyutu', 'Ekranına ve göz konforuna göre ayarla.') +
@@ -276,12 +276,12 @@ Ly.settingsLook = function () {
       Ly.settingRow('Hareketli arayüz', 'Konfeti, geçiş ve yumuşak animasyonlar. Kapalıyken daha sakin ve hızlıdır.', '<label class="switch"><input type="checkbox" id="motionToggle" ' + (ui.hareket !== false ? 'checked' : '') + '><i></i></label>') +
       '<p class="field-hint mt-3">İşletim sisteminde “hareketi azalt” açıksa Lyrica bunu otomatik uygular.</p></section>' +
     '<section class="card">' + Ly.cardHead('Önizleme', 'Seçimlerin anında uygulanır ve bu cihazda saklanır.') +
-      '<div class="row wrap"><span class="badge">' + Ly.icon('sparkles', 'icon-sm') + 'Eko</span><span class="badge good">' + Ly.icon('check', 'icon-sm') + 'Görev</span><span class="badge warn">' + Ly.icon('flame', 'icon-sm') + 'Seri</span><button class="btn btn-sm" type="button" data-go="bugun">Bugünü gör</button></div></section>' +
+      '<div class="row wrap"><span class="badge">' + Ly.icon('sparkles', 'icon-sm') + 'Ecoli AI</span><span class="badge good">' + Ly.icon('check', 'icon-sm') + 'Görev</span><span class="badge warn">' + Ly.icon('flame', 'icon-sm') + 'Seri</span><button class="btn btn-sm" type="button" data-go="bugun">Bugünü gör</button></div></section>' +
     '</div>';
 };
 Ly.settingsEko = function () {
   if (typeof Ly.aiSettingsHtml === 'function') return Ly.aiSettingsHtml();
-  return '<div class="settings-section"><section class="card"><div class="field-hint">Eko ayarları yükleniyor… Sayfayı yenile.</div></section></div>';
+  return '<div class="settings-section"><section class="card"><div class="field-hint">Ecoli AI ayarları yükleniyor… Sayfayı yenile.</div></section></div>';
 };
 Ly.settingsData = function () {
   const S = Ly.state;
@@ -314,7 +314,7 @@ Ly.settingsAccount = function () {
     '<section class="card"><div class="between wrap"><div class="row"><div class="avatar" style="width:52px;height:52px;border-radius:16px;font-size:22px">' + Ly.esc((Ly.authName() || 'L').charAt(0).toUpperCase()) + '</div><div><div style="font-size:17px;font-weight:800">' + Ly.esc(Ly.authName()) + '</div><div class="card-sub">' + Ly.esc(u.email || 'Hesap') + '</div></div></div><span class="badge ' + (verified ? 'good' : 'warn') + '">' + (verified ? 'doğrulandı' : 'doğrulanmadı') + '</span></div>' +
       '<div class="row wrap mt-3">' + (isUserMail && !verified ? '<button class="btn btn-soft btn-sm" type="button" data-verify-send>' + Ly.icon('mail', 'icon-sm') + 'Doğrulama e-postası gönder</button>' : '') + '<button class="btn btn-soft btn-sm" type="button" data-sync-now>' + Ly.icon('refresh', 'icon-sm') + 'Şimdi eşitle</button></div></section>' +
     '<section class="card">' + Ly.cardHead('Kullanıcı adı', 'Kullanıcı adı Lyrica içinde ayrı bir giriş yöntemidir.') +
-      '<form id="usernameForm" class="row wrap align-end"><div class="field" style="flex:1;min-width:200px"><label class="label" for="setUsername">Kullanıcı adı</label><input id="setUsername" name="username" maxlength="30" placeholder="berk_42" autocapitalize="none" spellcheck="false"><div class="field-hint">3–30 karakter · harf, rakam, _ veya -. Kullanıcı adı hesabını e-posta adresin olmadan da açar.</div></div><button class="btn btn-soft" type="submit">Ayarla</button></form></section>' +
+      '<form id="usernameForm" class="row wrap align-end"><div class="field" style="flex:1;min-width:200px"><label class="label" for="setUsername">Kullanıcı adı</label><input id="setUsername" name="username" maxlength="30" placeholder="kullanıcı adını" autocapitalize="none" spellcheck="false"><div class="field-hint">3–30 karakter · harf, rakam, _ veya -. Kullanıcı adı hesabını e-posta adresin olmadan da açar.</div></div><button class="btn btn-soft" type="submit">Ayarla</button></form></section>' +
     '<section class="card">' + Ly.cardHead('Güvenlik', 'Hesabını korumak için güçlü ve özgün bir şifre kullan.') +
       '<form id="passwordForm" class="stack"><div class="grid grid-2"><div class="field"><label class="label" for="curPass">Mevcut şifre</label><input id="curPass" name="current" type="password" autocomplete="current-password" placeholder="••••••••"></div><div class="field"><label class="label" for="newPass">Yeni şifre</label><input id="newPass" name="password" type="password" autocomplete="new-password" placeholder="En az 8 karakter"></div></div><button class="btn btn-soft" type="submit">' + Ly.icon('lock', 'icon-sm') + 'Şifreyi değiştir</button></form>' +
       '<div class="divider"></div><form id="emailForm" class="stack"><div class="field"><label class="label" for="newEmail">Yeni e-posta</label><input id="newEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="yeni@ornek.com"></div><button class="btn btn-soft" type="submit">' + Ly.icon('mail', 'icon-sm') + 'E-postayı değiştir</button></form>' +
@@ -334,7 +334,7 @@ Ly.settingsAbout = function () {
       Ly.card('Uygulama', '<div class="settings-section"><button class="nav-item" type="button" data-install-open>' + Ly.icon('download') + '<span>Lyrica’yı kur</span>' + Ly.icon('chevron-right', 'icon-sm') + '</button><button class="nav-item" type="button" data-check-update>' + Ly.icon('refresh') + '<span>Sürümü kontrol et</span>' + Ly.icon('chevron-right', 'icon-sm') + '</button><button class="nav-item" type="button" data-open-shortcuts>' + Ly.icon('grid') + '<span>Klavye kısayolları</span>' + Ly.icon('chevron-right', 'icon-sm') + '</button></div>', {}) +
       Ly.card('Yardım ve gizlilik', '<div class="settings-section"><button class="nav-item" type="button" data-open-privacy>' + Ly.icon('shield') + '<span>Veri ve gizlilik</span>' + Ly.icon('chevron-right', 'icon-sm') + '</button><button class="nav-item" type="button" data-copy-diag>' + Ly.icon('copy') + '<span>Tanılama bilgisini kopyala</span>' + Ly.icon('chevron-right', 'icon-sm') + '</button><button class="nav-item" type="button" data-export-json>' + Ly.icon('download') + '<span>Yedeğimi indir</span>' + Ly.icon('chevron-right', 'icon-sm') + '</button></div>', {}) +
     '</div>' +
-    '<section class="card"><div class="card-title">Sürüm notu</div><p class="field-hint mt-2">Lyrica 4; yeni veri modeli, çevrimdışı öncelikli senkron, aralıklı tekrar, odak sayacı, hata fotoğrafları ve Eko koçuyla baştan yazıldı. Eski Lyrica verilerin ilk girişte otomatik taşınır.</p><div class="diag mt-3">' + Ly.esc(Ly.settingsDiag()) + '</div></section>' +
+    '<section class="card"><div class="card-title">Sürüm notu</div><p class="field-hint mt-2">Lyrica 4; yeni veri modeli, çevrimdışı öncelikli senkron, aralıklı tekrar, odak sayacı, hata fotoğrafları ve Ecoli AI koçuyla baştan yazıldı. Eski Lyrica verilerin ilk girişte otomatik taşınır.</p><div class="diag mt-3">' + Ly.esc(Ly.settingsDiag()) + '</div></section>' +
     '<section class="card"><div class="card-title">Küçük bir not</div><p class="field-hint mt-2">Lyrica tıbbi teşhis koymaz, sınav garantisi vermez. Sağlığınla ilgili zorlandığında güvendiğin bir yetişkine ve bir sağlık profesyoneline başvur. Hedefin büyük; bugünün adımı yeterli.</p></section>' +
     '</div>';
 };
@@ -347,7 +347,7 @@ Ly.bindSettings = function (view) {
     const fd = new FormData(ev.target);
     Object.assign(S.profil, {
       ad: String(fd.get('name') || '').trim(), alan: String(fd.get('alan') || 'SAY'),
-      universite: String(fd.get('uni') || '').trim(), bolum: String(fd.get('dept') || 'Tıp Fakültesi').trim(),
+      universite: String(fd.get('uni') || '').trim(), bolum: String(fd.get('dept') || '').trim(),
       sinavTarihi: String(fd.get('exam') || '2027-06-19'), hedefSiralama: String(fd.get('rank') || '').trim(),
       motto: String(fd.get('motto') || '').trim(), u: Ly.now()
     });

@@ -44,18 +44,16 @@ function lyDefaults() {
   return {
     surum: 4,
     profil: {
-      ad: '', alan: 'SAY', universite: '', bolum: 'Tıp Fakültesi',
+      ad: '', alan: '', universite: '', bolum: '',
       hedefSiralama: '', tytHedef: '', aytHedef: '',
-      sinavTarihi: '2027-06-19', gunlukVideoHedef: 2, gunlukSoruHedef: 120,
+      sinavTarihi: '2027-06-19', gunlukSoruHedef: 120,
       gunlukDakikaHedef: 240, motto: ''
     },
     ayar: {
       rutinler: ['Paragraf', 'Problem', 'Geometri'],
       gunBaslangic: '08:00', gunBitis: '23:00',
-      haftaSonuCalis: true, otomatikPlan: true,
       kaynakOnceligi: 'bitis', dersRenkleri: {},
-      bildirim: false, odakSesi: true, nefes: true,
-      planHorizon: 14, gunlukMola: 10, pomodoro: 25,
+      bildirim: false, nefes: true,
       yedekleme: true, unutmaSuresi: 7
     },
     kaynaklar: [],
@@ -243,7 +241,7 @@ Ly.normalize = function (raw, uid) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   });
   s.ayar.rutinler = Array.isArray(s.ayar.rutinler) ? s.ayar.rutinler.filter(Boolean) : lyDefaults().ayar.rutinler;
-  if (!s.profil.bolum) s.profil.bolum = 'Tıp Fakültesi';
+  if (!s.profil.bolum) s.profil.bolum = '';
   if (!s.profil.sinavTarihi || !/^\d{4}-\d{2}-\d{2}$/.test(s.profil.sinavTarihi)) s.profil.sinavTarihi = '2027-06-19';
   if (uid) s.meta.sonUid = uid;
   s.kaynaklar.forEach(k => {
@@ -519,14 +517,14 @@ Ly.ring = function (pct, num, label, size) {
 Ly.badge = function (text, kind) { return '<span class="badge ' + (kind || '') + '">' + Ly.esc(text) + '</span>'; };
 Ly.pill = function (icon, text) { return '<span class="pill">' + (icon ? Ly.icon(icon, 'icon-sm') : '') + Ly.esc(text) + '</span>'; };
 Ly.motivation = [
-  ['Beyaz önlük bir hayal değil; her gün biraz daha yaklaştığın bir tarih.', 'Bugünün 1 sorusu, yarının 1 neti.'],
-  ['Hedefin büyükse, bugünün küçük adımı daha kıymetli.', 'Beyaz önlük sabırla dikilir.'],
+  ['Hedefin büyükse, bugünün küçük adımı daha kıymetli.', 'Bugünün 1 sorusu, yarının 1 neti.'],
   ['Sınav zekâyı değil, istikrarı ödüllendirir.', 'Bugün defterini aç; geleceğin sana teşekkür edecek.'],
-  ['Tıp fakültesi, vazgeçmeyenlerin kampüsüdür.', 'Motivasyon bekleme; rutinini başlat.'],
   ['Netler bir günlük değil, bir yılın izidir.', 'Bugünü boş geçirme; yarın iki kat çalışmak zorunda kalırsın.'],
-  ['Doktor olmak, her şeyden önce kendini yönetmektir.', 'Şimdi 25 dakika odaklan.'],
+  ['İyi bir şeyler yapmak, her şeyden önce kendini yönetmektir.', 'Şimdi odaklan ve başla.'],
   ['Zor konular, kolay günlerde değil; ısrar eden günlerde çözülür.', 'Bir konu daha biterse, bir adım daha yaklaşırsın.'],
-  ['Hedefin sadece puan değil; bir insanın hayatına dokunmak.', 'Bugünkü çalışman bir gün bir hastaya umut olacak.']
+  ['Hedefin sadece puan değil; başkalarına değer katmaktır.', 'Bugünkü çalışman ileride bir insana yardımcı olacak.'],
+  ['Başarı, yapmadıklarınla değil, yaptıklarınla ölçülür.', 'Her gün biraz daha, hedefine bir adım.'],
+  ['Kötü bir günlük alışkanlık, iyi bir rutinle geçilir.', 'Bugün attığın adım, yarının ilk satırı.']
 ];
 Ly.quote = function () {
   const d = new Date();

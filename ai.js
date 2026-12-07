@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LYRICA 4 · Eko
+   LYRICA 4 · Ecoli AI
    Yapay zekâ koçu: Gemini (doğrudan) veya OpenAI uyumlu proxy.
    Anahtarlar yalnızca bu cihazda tutulur; sohbetler hesaba bağlı eşitlenir.
    ========================================================================== */
@@ -301,7 +301,7 @@ function buildContext() {
 }
 
 function systemPrompt() {
-  var base = 'Sen Eko\'sun; Lyrica uygulamasında YKS 2027 tıp hedefi olan bir öğrencinin çalışma koçusun. ' +
+  var base = 'Sen Ecoli AI\'sun; Lyrica uygulamasında YKS 2027 tıp hedefi olan bir öğrencinin çalışma koçusun. ' +
     'Türkçe, sıcak ama abartısız konuş. Kullanıcıyı suçlama, korkutma, tıbbi teşhis koyma. ' +
     'Somut sayı, süre ve sıralı adımlar ver. Kullanıcının verilerine dayan; veri yoksa varsayım yaptığını söyle. ' +
     'Güncel veya doğrulanması gereken bilgide arama sonuçlarını kullan ve kaynakları belirt. ' +
@@ -520,9 +520,9 @@ function welcomeHtml() {
   var unconfigured = !hasConfig();
   return '<div class="ai-empty">' +
     '<div class="ai-orb">' + Ly.icon('sparkles', 'icon-lg') + '</div>' +
-    '<h2>Merhaba, ben Eko.</h2>' +
+    '<h2>Merhaba, ben Ecoli AI.</h2>' +
     '<p>Planını, netlerini ve hatalarını bilen koçun. Bugün neye odaklanacağını birlikte netleştirelim.</p>' +
-    (unconfigured ? '<div class="ai-settings-warning" style="text-align:left;margin:0 0 13px">' + Ly.icon('shield', 'icon-sm') + ' Eko\'yu kullanmak için bir Gemini anahtarı veya proxy bağla. Anahtar yalnızca bu cihazda saklanır. <button class="link-btn" type="button" data-ai-settings>Ayarları aç</button></div>' : '') +
+    (unconfigured ? '<div class="ai-settings-warning" style="text-align:left;margin:0 0 13px">' + Ly.icon('shield', 'icon-sm') + ' Ecoli AI\'yu kullanmak için bir Gemini anahtarı veya proxy bağla. Anahtar yalnızca bu cihazda saklanır. <button class="link-btn" type="button" data-ai-settings>Ayarları aç</button></div>' : '') +
     '<div class="ai-suggest">' +
       QUICK.slice(0, 4).map(function (q) {
         return '<button type="button" data-ai-quick="' + q.id + '">' + Ly.icon(q.icon, 'icon-sm') + '<span>' + escapeHtml(q.label) + '</span>' + Ly.icon('arrow-right', 'icon-sm') + '</button>';
@@ -536,11 +536,11 @@ function composerHtml() {
     (img ? '<div class="ai-attach"><img src="' + escapeHtml(img) + '" alt="Eklenecek fotoğraf"><div><b>Fotoğraf eklendi</b><span>Çözüm için gönder</span></div><button type="button" data-ai-attach-remove aria-label="Fotoğrafı kaldır">' + Ly.icon('x', 'icon-sm') + '</button></div>' : '') +
     '<div class="ai-input-row">' +
       '<button class="ai-tool" type="button" data-ai-camera aria-label="Fotoğraf ekle" title="Fotoğraf ekle">' + Ly.icon('camera') + '</button>' +
-      '<textarea id="aiInput" class="ai-input" rows="1" maxlength="' + MAX_INPUT + '" placeholder="' + (unconfigured ? 'Önce Eko ayarlarını tamamla…' : 'Eko\'ya bir şey sor…') + '" aria-label="Eko\'ya mesaj">' + escapeHtml(A.draft) + '</textarea>' +
+      '<textarea id="aiInput" class="ai-input" rows="1" maxlength="' + MAX_INPUT + '" placeholder="' + (unconfigured ? 'Önce Ecoli AI ayarlarını tamamla…' : 'Ecoli AI\'ya bir şey sor…') + '" aria-label="Ecoli AI\'ya mesaj">' + escapeHtml(A.draft) + '</textarea>' +
       '<button class="ai-tool' + (A.recording ? ' recording' : '') + '" type="button" data-ai-mic aria-label="Sesle yaz" title="Sesle yaz">' + Ly.icon(A.recording ? 'mic-off' : 'mic') + '</button>' +
       '<button class="ai-tool send" type="button" data-ai-send aria-label="' + (A.busy ? 'Yanıtı durdur' : 'Gönder') + '">' + Ly.icon(A.busy ? 'stop' : 'send') + '</button>' +
     '</div>' +
-    '<div class="ai-meta-line"><span><b class="ai-mode-chip">' + escapeHtml(modeLabel()) + '</b>' + (unconfigured ? ' · bağlantı gerekli' : ' · ' + escapeHtml(provider() === 'proxy' ? 'proxy' : selectedModel())) + '</span><span>Eko hata yapabilir; önemli bilgiyi doğrula.</span></div>' +
+    '<div class="ai-meta-line"><span><b class="ai-mode-chip">' + escapeHtml(modeLabel()) + '</b>' + (unconfigured ? ' · bağlantı gerekli' : ' · ' + escapeHtml(provider() === 'proxy' ? 'proxy' : selectedModel())) + '</span><span>Ecoli AI hata yapabilir; önemli bilgiyi doğrula.</span></div>' +
     '<input type="file" id="aiFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>' +
     '</div>';
 }
@@ -549,7 +549,7 @@ function chatViewHtml(c) {
   var msgs = normalizeMessages(c);
   var html = '<div class="ai-chat" id="aiChat">';
   if (!hasConfig()) {
-    html += '<div class="ai-settings-warning">' + Ly.icon('shield', 'icon-sm') + ' Eko için bir Gemini API anahtarı ya da proxy adresi gerekiyor. Anahtar cihazından dışarı çıkmaz. <button class="link-btn" type="button" data-ai-settings>Eko ayarları</button></div>';
+    html += '<div class="ai-settings-warning">' + Ly.icon('shield', 'icon-sm') + ' Ecoli AI için bir Gemini API anahtarı ya da proxy adresi gerekiyor. Anahtar cihazından dışarı çıkmaz. <button class="link-btn" type="button" data-ai-settings>Ecoli AI ayarları</button></div>';
   }
   if (!msgs.length) html += welcomeHtml();
   else html += msgs.map(messageHtml).join('');
@@ -568,7 +568,7 @@ function historyViewHtml() {
   var html = '<div class="ai-history"><div class="ai-history-head"><div><b>Sohbet geçmişi</b><span>' + chats().length + ' sohbet · cihazlar arası eşitlenir</span></div><button class="btn btn-soft btn-sm" type="button" data-ai-back>' + Ly.icon('chevron-left', 'icon-sm') + 'Sohbet</button></div>' +
     '<div class="ai-input-row" style="margin:10px 0 6px"><span class="icon" data-ic="search"></span><input id="aiHistorySearch" class="ai-input" style="min-height:34px" placeholder="Sohbetlerde ara…" value="' + escapeHtml(A.historyQuery || '') + '"></div>';
   if (!list.length) {
-    html += '<div class="empty" style="border:0;margin-top:30px"><div class="empty-icon">' + Ly.icon('list', 'icon-lg') + '</div><h3>' + (q ? 'Sohbet bulunamadı' : 'Henüz sohbet yok') + '</h3><p>' + (q ? 'Farklı bir kelime dene.' : 'Eko ile ilk konuşmanı başlat; burada saklanır.') + '</p></div>';
+    html += '<div class="empty" style="border:0;margin-top:30px"><div class="empty-icon">' + Ly.icon('list', 'icon-lg') + '</div><h3>' + (q ? 'Sohbet bulunamadı' : 'Henüz sohbet yok') + '</h3><p>' + (q ? 'Farklı bir kelime dene.' : 'Ecoli AI ile ilk konuşmanı başlat; burada saklanır.') + '</p></div>';
   } else {
     html += list.map(function (c) {
       var last = normalizeMessages(c).slice(-1)[0];
@@ -765,8 +765,8 @@ function httpError(res, who) {
 function aiErrorText(e) {
   if (!e) return 'Bilinmeyen bir hata oluştu.';
   if (e.name === 'AbortError' || /abort/i.test(e.message || '')) return 'İstek durduruldu.';
-  if (e.status === 401 || e.status === 403) return 'API anahtarı geçersiz veya yetkisiz. Ayarlar → Eko bölümünden anahtarı yenile.';
-  if (e.status === 404) return 'Seçili model bulunamadı. Eko ayarlarından modeli yenile veya başka bir model seç.';
+  if (e.status === 401 || e.status === 403) return 'API anahtarı geçersiz veya yetkisiz. Ayarlar → Ecoli AI bölümünden anahtarı yenile.';
+  if (e.status === 404) return 'Seçili model bulunamadı. Ecoli AI ayarlarından modeli yenile veya başka bir model seç.';
   if (e.status === 429) return 'Kota veya hız sınırı doldu. Birkaç dakika bekle; gerekirse farklı bir model ya da kendi proxy\'ni kullan.';
   if (e.status === 400 && /api key|credential|permission|unauth/i.test(String(e.message))) return 'API anahtarı kabul edilmedi. Anahtarın Generative Language API için etkin olduğunu kontrol et.';
   if (e.status === 400 && /tool|ground|search/i.test(String(e.message))) return 'Google arama aracı bu modelde desteklenmiyor. Ayarlardan aramayı kapatıp tekrar dene.';
@@ -947,7 +947,7 @@ async function geminiRequest(chat, imageDataUrl, userTs, signal, onDelta) {
     }
     if (saw404) continue;
   }
-  throw lastErr || new Error('Eko şu anda yanıt veremedi.');
+  throw lastErr || new Error('Ecoli AI şu anda yanıt veremedi.');
 }
 
 /* ---------- Proxy (OpenAI uyumlu) ---------- */
@@ -1069,7 +1069,7 @@ async function proxyRequest(chat, imageDataUrl, userTs, signal, onDelta) {
   return { text: text, sources: sources, model: selectedModel() };
 }
 async function requestAI(chat, imageDataUrl, userTs, signal, onDelta) {
-  if (!hasConfig()) throw new Error('Eko bağlantısı yapılandırılmadı. Ayarlar → Eko bölümünden anahtar veya proxy ekle.');
+  if (!hasConfig()) throw new Error('Ecoli AI bağlantısı yapılandırılmadı. Ayarlar → Ecoli AI bölümünden anahtar veya proxy ekle.');
   if (!navigator.onLine) throw new Error('İnternet bağlantısı yok. Bağlanınca tekrar dene.');
   if (provider() === 'proxy') return proxyRequest(chat, imageDataUrl, userTs, signal, onDelta);
   return geminiRequest(chat, imageDataUrl, userTs, signal, onDelta);
@@ -1104,13 +1104,13 @@ async function sendCurrent(textOverride) {
   var img = A.pendingImage;
   if (!text && !img) { Ly.toast('Bir mesaj yaz veya fotoğraf ekle.', { type: 'bad' }); focusComposer(); return; }
   if (!hasConfig()) {
-    Ly.toast('Eko için önce anahtar veya proxy bağla.', { type: 'bad' });
+    Ly.toast('Ecoli AI için önce anahtar veya proxy bağla.', { type: 'bad' });
     A.pendingPrompt = text;
     A.draft = text;
     openSettings();
     return;
   }
-  if (!navigator.onLine) { Ly.toast('İnternet yok; Eko yanıt veremiyor. Mesajın korunuyor.', { type: 'bad' }); return; }
+  if (!navigator.onLine) { Ly.toast('İnternet yok; Ecoli AI yanıt veremiyor. Mesajın korunuyor.', { type: 'bad' }); return; }
   if (A.recording) stopVoice();
   if (text.length > MAX_INPUT) text = text.slice(0, MAX_INPUT);
   if (!text && img) text = 'Ekli fotoğraftaki soruyu incele, çözüm adımlarını göster.';
@@ -1160,7 +1160,7 @@ async function sendCurrent(textOverride) {
     });
     touchChat(c);
     try { Ly.save({ silent: true }); } catch (e2) {}
-    if (!aborted) console.warn('[Eko]', e);
+    if (!aborted) console.warn('[Ecoli AI]', e);
   } finally {
     if (A.streamPaint) { clearTimeout(A.streamPaint); A.streamPaint = 0; }
     A.busy = false;
@@ -1193,7 +1193,7 @@ function retryMessage(index) {
   sendCurrent(text || 'Devam et.');
 }
 
-/* ---------- Eko ayarları ---------- */
+/* ---------- Ecoli AI ayarları ---------- */
 function modelOptionsHtml(current) {
   var list = A.models.slice();
   if (!list.length) list = FALLBACK_MODELS.map(function (id) { return { id: id, name: id }; });
@@ -1218,7 +1218,7 @@ Ly.aiSettingsHtml = function () {
   var isProxy = provider() === 'proxy';
   var memory = (Ly.state.aiMemory || []).slice().sort(function (a, b) { return (+b.u || 0) - (+a.u || 0); });
   return '<div class="settings-section">' +
-    '<section class="card"><div class="between wrap"><div class="row"><div class="stat-icon" style="background:rgba(var(--accent-rgb),.14)">' + Ly.icon('sparkles') + '</div><div><div class="card-title">Eko · yapay zekâ koçun</div><div class="card-sub">Planına, netlerine ve hatalarına göre kişisel destek.</div></div></div>' + statusBadge() + '</div>' +
+    '<section class="card"><div class="between wrap"><div class="row"><div class="stat-icon" style="background:rgba(var(--accent-rgb),.14)">' + Ly.icon('sparkles') + '</div><div><div class="card-title">Ecoli AI · yapay zekâ koçun</div><div class="card-sub">Planına, netlerine ve hatalarına göre kişisel destek.</div></div></div>' + statusBadge() + '</div>' +
       '<p class="field-hint mt-3">Anahtar yalnızca bu cihazda saklanır ve hesap eşitlemesine gönderilmez. Ortak kullanılan bir cihazda anahtar bırakma.</p></section>' +
 
     '<section class="card"><div class="card-title">Bağlantı</div><form id="aiSettingsForm" class="stack mt-3" autocomplete="off">' +
@@ -1235,7 +1235,7 @@ Ly.aiSettingsHtml = function () {
       '</div>' +
 
       '<div id="aiProxyBox" class="' + (!isProxy ? 'hide' : '') + '">' +
-        '<div class="field"><label class="label" for="aiProxyUrl">Proxy adresi</label><input id="aiProxyUrl" name="proxyUrl" type="url" inputmode="url" placeholder="https://eko-proxy.ornek.workers.dev/v1/chat/completions" value="' + escapeHtml(c.proxyUrl || '') + '"><div class="field-hint">OpenAI uyumlu /chat/completions adresi. HTTPS zorunlu; CORS izni verilmeli. Kurulum için PROXY-KURULUM.md dosyasına bak.</div></div>' +
+        '<div class="field"><label class="label" for="aiProxyUrl">Proxy adresi</label><input id="aiProxyUrl" name="proxyUrl" type="url" inputmode="url" placeholder="https://ekoli-proxy.ornek.workers.dev/v1/chat/completions" value="' + escapeHtml(c.proxyUrl || '') + '"><div class="field-hint">OpenAI uyumlu /chat/completions adresi. HTTPS zorunlu; CORS izni verilmeli. Kurulum için PROXY-KURULUM.md dosyasına bak.</div></div>' +
         '<div class="field"><label class="label" for="aiProxyKey">Proxy erişim anahtarı <span class="muted">(isteğe bağlı)</span></label><div class="input-wrap"><input id="aiProxyKey" name="proxyKey" type="password" placeholder="' + (proxyKey() ? 'Kayıtlı · değiştirmek için yaz' : 'İsteğe bağlı') + '" autocomplete="off" spellcheck="false"><button type="button" class="input-action" data-ai-eye="aiProxyKey" aria-label="Anahtarı göster">' + Ly.icon('eye', 'icon-sm') + '</button></div></div>' +
         (proxyKey() ? '<button class="btn btn-ghost btn-sm" type="button" data-ai-clear-key="proxy">' + Ly.icon('trash', 'icon-sm') + 'Proxy anahtarını kaldır</button>' : '') +
       '</div>' +
@@ -1244,23 +1244,23 @@ Ly.aiSettingsHtml = function () {
 
       '<div class="settings-section">' +
         '<label class="setting"><div class="setting-main"><div class="setting-title">Google araması</div><div class="setting-desc">Güncel bilgi gerektiğinde arama sonuçlarını kullanır. Desteklenmeyen modelde otomatik kapanır.</div></div><span class="switch"><input type="checkbox" name="grounding"' + (c.grounding !== false ? ' checked' : '') + '><i></i></span></label>' +
-        '<label class="setting"><div class="setting-main"><div class="setting-title">Kişisel bağlam</div><div class="setting-desc">Plan, net, hata ve sağlık özetini Eko\'ya gönderir. Kapalıysa yalnızca sohbet kullanılır.</div></div><span class="switch"><input type="checkbox" name="kisisel"' + (c.kisisel !== false ? ' checked' : '') + '><i></i></span></label>' +
+        '<label class="setting"><div class="setting-main"><div class="setting-title">Kişisel bağlam</div><div class="setting-desc">Plan, net, hata ve sağlık özetini Ecoli AI\'ya gönderir. Kapalıysa yalnızca sohbet kullanılır.</div></div><span class="switch"><input type="checkbox" name="kisisel"' + (c.kisisel !== false ? ' checked' : '') + '><i></i></span></label>' +
       '</div>' +
       '<div class="field"><label class="label" for="aiTon">Koç tonu</label><select id="aiTon" name="ton">' +
         [['samimi', 'Samimi ve destekleyici'], ['net', 'Net ve doğrudan'], ['sakin', 'Sakin ve sade']].map(function (x) { return '<option value="' + x[0] + '"' + ((c.ton || 'samimi') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') +
       '</select></div>' +
       '<div id="aiTestResult" class="field-hint" aria-live="polite"></div>' +
-      '<div class="row wrap"><button class="btn" type="submit">' + Ly.icon('check', 'icon-sm') + 'Ayarları kaydet</button><button class="btn btn-soft" type="button" data-ai-test>' + Ly.icon('shield', 'icon-sm') + 'Bağlantıyı test et</button><button class="btn btn-ghost" type="button" data-ai-open-panel>' + Ly.icon('sparkles', 'icon-sm') + 'Eko\'yu aç</button></div>' +
+      '<div class="row wrap"><button class="btn" type="submit">' + Ly.icon('check', 'icon-sm') + 'Ayarları kaydet</button><button class="btn btn-soft" type="button" data-ai-test>' + Ly.icon('shield', 'icon-sm') + 'Bağlantıyı test et</button><button class="btn btn-ghost" type="button" data-ai-open-panel>' + Ly.icon('sparkles', 'icon-sm') + 'Ecoli AI\'yu aç</button></div>' +
     '</form></section>' +
 
-    '<section class="card"><div class="between wrap"><div><div class="card-title">Eko\'nun hafızası</div><div class="card-sub">Yeni sohbetlerde hatırlamasını istediğin kısa notlar.</div></div><span class="badge neutral">' + memory.length + ' not</span></div>' +
+    '<section class="card"><div class="between wrap"><div><div class="card-title">Ecoli AI\'nun hafızası</div><div class="card-sub">Yeni sohbetlerde hatırlamasını istediğin kısa notlar.</div></div><span class="badge neutral">' + memory.length + ' not</span></div>' +
       '<form id="aiMemoryForm" class="row mt-3"><input id="aiMemoryInput" name="memory" maxlength="500" placeholder="Örn: Hacettepe tıp hedefim; geometride zorlanıyorum" aria-label="Yeni hafıza notu"><button class="btn btn-soft btn-sm" type="submit">' + Ly.icon('plus', 'icon-sm') + 'Ekle</button></form>' +
       (memory.length ? '<div class="mt-3">' + memory.slice(0, 30).map(function (m) {
         return '<div class="memory-item"><span>' + escapeHtml(m.metin || m.t || '') + '</span><button type="button" data-ai-memory-remove="' + escapeHtml(m.id) + '" aria-label="Hafıza notunu sil">' + Ly.icon('x', 'icon-sm') + '</button></div>';
       }).join('') + '</div>' : '<div class="empty" style="border:0;padding:20px"><div class="empty-icon">' + Ly.icon('brain', 'icon-lg') + '</div><h3>Hafıza boş</h3><p>Sohbetlerde “Hatırla” düğmesiyle veya buradan not ekle.</p></div>') +
     '</section>' +
 
-    '<section class="card"><div class="card-title">Anahtar güvenliği</div><p class="field-hint mt-2">Doğrudan Gemini anahtarı tarayıcıda saklanır; siteyi açan biri cihazında anahtarı görebilir. Herkese açık yayında anahtarı proxy arkasına al. Anahtarını GitHub\'a, ekran görüntüsüne veya sohbete yazma. Sızdıysa Google AI Studio\'dan hemen yenisini oluştur.</p><div class="ai-settings-warning mt-3">Bu uygulama hiçbir API anahtarını koda gömmez. Anahtarsız da plan, görev ve odak özellikleri çalışır; yalnızca Eko bağlantısı kurulmaz.</div></section>' +
+    '<section class="card"><div class="card-title">Anahtar güvenliği</div><p class="field-hint mt-2">Doğrudan Gemini anahtarı tarayıcıda saklanır; siteyi açan biri cihazında anahtarı görebilir. Herkese açık yayında anahtarı proxy arkasına al. Anahtarını GitHub\'a, ekran görüntüsüne veya sohbete yazma. Sızdıysa Google AI Studio\'dan hemen yenisini oluştur.</p><div class="ai-settings-warning mt-3">Bu uygulama hiçbir API anahtarını koda gömmez. Anahtarsız da plan, görev ve odak özellikleri çalışır; yalnızca Ecoli AI bağlantısı kurulmaz.</div></section>' +
   '</div>';
 };
 
@@ -1354,7 +1354,7 @@ Ly.bindAISettings = function (view) {
     touchCfg();
     try { Ly.save(); } catch (e) {}
     A.draft = A.pendingPrompt || A.draft;
-    Ly.toast('Eko ayarları kaydedildi', { type: 'good' });
+    Ly.toast('Ecoli AI ayarları kaydedildi', { type: 'good' });
     setResult(view, 'Ayarlar kaydedildi. Bağlantıyı test edebilirsin.', 'good');
     fillModelSelectSafe();
     if (A.open) { renderPanel(); }
