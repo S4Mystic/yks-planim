@@ -582,7 +582,7 @@ Ly.pages.program = Object.assign({}, Ly.pages.program, {
               const d = Ly.programDone(it.id);
               return '<div class="program-item" data-focus="' + Ly.esc(it.id) + '"><input class="task-check" type="checkbox" data-program-toggle="' + Ly.esc(it.id) + '" ' + (d ? 'checked' : '') + ' aria-label="' + Ly.esc((d ? 'Geri al: ' : 'Tamamla: ') + it.metin) + '"><div class="pi-main" style="' + (d ? 'color:var(--muted);text-decoration:line-through' : '') + '">' + Ly.esc(it.metin) + '</div><button class="task-more" type="button" data-program-delete="' + Ly.esc(it.id) + '" data-program-day="' + i + '" aria-label="Sil">' + Ly.icon('x', 'icon-sm') + '</button></div>';
             }).join('') : '<div class="field-hint" style="padding:10px 0">Henüz madde yok.</div>') + '</div>' +
-            '<form class="program-add row" data-program-form="' + i + '" style="gap:4px;margin-top:8px"><input type="text" name="text" placeholder="+ 40 soru" aria-label="' + GUNLER.find(g => g.k === Ly.dayOfWeek(ds)).uzun + ' için madde" style="min-height:38px;padding:8px;font-size:12px"><button class="icon-btn sm" type="submit" aria-label="Ekle">' + Ly.icon('plus', 'icon-sm') + '</button></form>' +
+            '<form class="program-add row" data-program-form="' + i + '" style="gap:4px;margin-top:8px"><input type="text" name="text" placeholder="+ 40 soru" aria-label="' + GUNLER.find(g => g.k === Ly.dayOfWeek(ds)).uzun + ' için madde" style="height:50px;padding:12px 14px;font-size:16px"><button class="icon-btn sm" type="submit" aria-label="Ekle">' + Ly.icon('plus', 'icon-sm') + '</button></form>' +
           '</section>';
         }).join('') +
       '</div>' +

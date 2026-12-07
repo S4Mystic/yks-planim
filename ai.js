@@ -566,7 +566,7 @@ function historyViewHtml() {
     return (Ly.norm ? Ly.norm(c.baslik + ' ' + normalizeMessages(c).map(function (m) { return m.t; }).join(' ')) : str(c.baslik).toLowerCase()).indexOf(Ly.norm ? Ly.norm(q) : q) >= 0;
   });
   var html = '<div class="ai-history"><div class="ai-history-head"><div><b>Sohbet geçmişi</b><span>' + chats().length + ' sohbet · cihazlar arası eşitlenir</span></div><button class="btn btn-soft btn-sm" type="button" data-ai-back>' + Ly.icon('chevron-left', 'icon-sm') + 'Sohbet</button></div>' +
-    '<div class="ai-input-row" style="margin:10px 0 6px"><span class="icon" data-ic="search"></span><input id="aiHistorySearch" class="ai-input" style="min-height:34px" placeholder="Sohbetlerde ara…" value="' + escapeHtml(A.historyQuery || '') + '"></div>';
+    '<div class="ai-input-row" style="margin:10px 0 6px"><span class="icon" data-ic="search"></span><input id="aiHistorySearch" class="ai-input" style="height:50px" placeholder="Sohbetlerde ara…" value="' + escapeHtml(A.historyQuery || '') + '"></div>';
   if (!list.length) {
     html += '<div class="empty" style="border:0;margin-top:30px"><div class="empty-icon">' + Ly.icon('list', 'icon-lg') + '</div><h3>' + (q ? 'Sohbet bulunamadı' : 'Henüz sohbet yok') + '</h3><p>' + (q ? 'Farklı bir kelime dene.' : 'Ecoli AI ile ilk konuşmanı başlat; burada saklanır.') + '</p></div>';
   } else {
