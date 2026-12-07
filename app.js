@@ -644,20 +644,19 @@ Ly.pages.program = Object.assign({}, Ly.pages.program, {
   }
 });
 
-/* ---------- Odak / Pomodoro ---------- */
+/* ---------- Kronometre ---------- */
 Ly.focusPref = { ders: 'Matematik' };
 Ly.wakeLock = null;
-Ly.focusAutoBusy = false;
 Ly.focusElapsed = function () {
   const a = Ly.state && Ly.state.aktifSayac;
   if (!a) return 0;
   const ms = (+a.biriken || 0) + (a.devam ? Date.now() - a.devam : 0);
   return Math.max(0, Math.floor(ms / 1000));
 };
-Ly.focusBegin = function (ders, dakika) {
+Ly.focusBegin = function (ders) {
   const S = Ly.state;
   if (S.aktifSayac) return;
-  S.aktifSayac = { ders: ders || Ly.focusPref.ders || 'Matematik', baslangic: Date.now(), biriken: 0, devam: Date.now(), hedef: Math.max(1, +dakika || 25) * 60, mod: 'pomodoro' };
+  S.aktifSayac = { ders: ders || Ly.focusPref.ders || 'Matematik', baslangic: Date.now(), biriken: 0, devam: Date.now() };
   Ly.save();
   Ly.requestWakeLock();
   Ly.toast('Kronometre başladı · ' + S.aktifSayac.ders, { type: 'good' });
@@ -686,12 +685,11 @@ Ly.focusFinish = function (opts) {
   if (sn >= 1) {
     Ly.state.sureler.push({
       id: Ly.uid(), ders: a.ders || 'Diğer', baslangic: a.baslangic || (bitis - sn * 1000),
-      bitis, sn, gun: Ly.today(), hedef: a.hedef || 0, u: Ly.now()
+      bitis, sn, gun: Ly.today(), u: Ly.now()
     });
   }
   Ly.state.aktifSayac = null;
   Ly.releaseWakeLock(); Ly.save();
-  Ly.stopChime();
   if (!opts || opts.announce !== false) {
     Ly.toast(sn >= 60 ? 'Kronometre tamamlandı · ' + Ly.minutes(sn) : 'Kronometre kaydedildi', {
       type: 'good', duration: 5200,
@@ -724,45 +722,17 @@ Ly.releaseWakeLock = function () {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && Ly.state && Ly.state.aktifSayac && Ly.state.aktifSayac.devam) Ly.requestWakeLock();
 });
-Ly.chimeCtx = null;
-Ly.playChime = function () {
-  if (!Ly.state || !Ly.state.ayar.odakSesi) return;
-  try {
-    Ly.chimeCtx = Ly.chimeCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const ctx = Ly.chimeCtx;
-    [523.25, 659.25, 783.99].forEach((f, i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = f;
-      const t = ctx.currentTime + i * .16;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.14, t + .03);
-      g.gain.exponentialRampToValueAtTime(.0001, t + .55);
-      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + .6);
-    });
-  } catch (e) {}
-};
-Ly.stopChime = function () {};
 Ly.focusTick = function () {
   if (!Ly.state || !Ly.state.aktifSayac) return;
   const a = Ly.state.aktifSayac;
-  const elapsed = Ly.focusElapsed();
-  const target = +a.hedef || 0;
-  if (target > 0 && elapsed >= target && !Ly.focusAutoBusy) {
-    Ly.focusAutoBusy = true;
-    Ly.playChime();
-    if (Ly.route === 'kronometre') Ly.focusFinish({ announce: true });
-    else { Ly.focusFinish({ announce: true }); Ly.toast('Odak seansı tamamlandı. Harika iş!', { type: 'good' }); }
-    Ly.focusAutoBusy = false;
-    return;
-  }
   if (Ly.route === 'kronometre') {
     const time = document.getElementById('focusTime');
     if (time) {
-      const display = target > 0 ? Math.max(0, target - elapsed) : elapsed;
-      time.textContent = Ly.clockFmt(display);
-      const ring = document.getElementById('focusRing');
-      if (ring) ring.style.setProperty('--p', Math.min(100, target > 0 ? elapsed / target * 100 : 0));
+      time.textContent = Ly.clockFmt(Ly.focusElapsed());
       const state = document.getElementById('focusState');
-      if (state) state.textContent = a.devam ? 'odaklanıyorsun' : 'duraklatıldı';
+      if (state) state.textContent = a.devam ? 'çalışıyor' : 'duraklatıldı';
+      const sub = document.getElementById('focusSub');
+      if (sub) sub.textContent = a.ders || '';
     }
   }
 };
@@ -805,30 +775,26 @@ Ly.pages.kronometre = Object.assign({}, Ly.pages.kronometre, {
     ];
     const history = S.sureler.filter(s => s.s !== 1).slice().sort((x, y) => (y.baslangic || 0) - (x.baslangic || 0)).slice(0, 30);
     const dersSecim = Ly.DERSLER.map(d => '<option>' + Ly.esc(d) + '</option>').join('');
-    const timer = a ? (
+    const timer =
       '<section class="card timer-card">' +
-        '<div class="row" style="justify-content:center;gap:8px"><span class="badge">' + Ly.icon('volume', 'icon-sm') + Ly.esc(a.ders) + '</span><span class="pill">' + Ly.minutes(elapsed) + ' çalışıldı</span></div>' +
-        '<div class="timer-ring" style="--p:0"><div class="timer-inner"><div class="timer-time" id="focusTime">' + Ly.clockFmt(elapsed) + '</div><div class="timer-state" id="focusState">' + (a.devam ? 'çalışıyor' : 'duraklatıldı') + '</div><div class="timer-sub">Kronometre çalışıyor</div></div></div>' +
-        '<div class="timer-actions">' +
-          (a.devam ? '<button class="btn btn-soft" type="button" data-focus-pause>' + Ly.icon('pause') + 'Duraklat</button>' : '<button class="btn" type="button" data-focus-resume>' + Ly.icon('play') + 'Devam et</button>') +
-          '<button class="btn" type="button" data-focus-finish>' + Ly.icon('check') + 'Bitir</button>' +
-          '<button class="btn btn-ghost btn-sm" type="button" data-focus-cancel>Vazgeç</button>' +
-        '</div>' +
-        '<div class="field-hint mt-3">Ekran açık tutulur; seans bitince süre otomatik kaydedilir.</div>' +
-      '</section>'
-    ) : (
-      '<section class="card timer-card">' +
-        '<div class="badge">' + Ly.icon('timer', 'icon-sm') + 'Kronometre</div>' +
-        '<form id="focusForm" class="stack w-full" style="max-width:360px">' +
-          '<div class="field"><label class="label" for="focusLesson">Ders</label><select id="focusLesson" name="lesson">' + dersSecim + '</select></div>' +
-          '<button class="btn btn-lg block" type="submit">' + Ly.icon('play') + 'Başlat</button>' +
-        '</form>' +
-      '</section>'
-    );
+        (a ? '<div class="row" style="justify-content:center;gap:8px"><span class="badge">' + Ly.icon('timer', 'icon-sm') + Ly.esc(a.ders) + '</span><span class="pill">' + Ly.minutes(elapsed) + ' çalışıldı</span></div>' : '<div class="badge">' + Ly.icon('timer', 'icon-sm') + 'Kronometre</div>') +
+        '<div class="timer-ring" style="--p:0"><div class="timer-inner"><div class="timer-time" id="focusTime">' + Ly.clockFmt(elapsed) + '</div><div class="timer-state" id="focusState">' + (a ? (a.devam ? 'çalışıyor' : 'duraklatıldı') : 'hazır') + '</div><div class="timer-sub" id="focusSub">' + (a ? Ly.esc(a.ders || '') : 'Başlatmak için ders seç') + '</div></div></div>' +
+        (a
+          ? '<div class="timer-actions">' +
+              (a.devam ? '<button class="btn btn-soft" type="button" data-focus-pause>' + Ly.icon('pause') + 'Duraklat</button>' : '<button class="btn" type="button" data-focus-resume>' + Ly.icon('play') + 'Devam et</button>') +
+              '<button class="btn" type="button" data-focus-finish>' + Ly.icon('check') + 'Bitir</button>' +
+              '<button class="btn btn-ghost btn-sm" type="button" data-focus-cancel>Vazgeç</button>' +
+            '</div>' +
+            '<div class="field-hint mt-3">Süre sen durdurana kadar yukarı sayar. Bitirince seans otomatik kaydedilir.</div>'
+          : '<form id="focusForm" class="stack w-full" style="max-width:360px">' +
+              '<div class="field"><label class="label" for="focusLesson">Ders</label><select id="focusLesson" name="lesson">' + dersSecim + '</select></div>' +
+              '<button class="btn btn-lg block" type="submit">' + Ly.icon('play') + 'Başlat</button>' +
+            '</form>') +
+      '</section>';
     const badgesHtml = '<div class="chips">' + badges.map(b => '<span class="badge ' + (b.ok ? 'good' : 'neutral') + '" title="' + (b.ok ? 'Kazanıldı' : 'Henüz kilitli') + '">' + Ly.icon(b.icon, 'icon-sm') + Ly.esc(b.t) + '</span>').join('') + '</div>';
     const weekHtml = '<div class="bar-chart" style="height:110px">' + week.map(w => '<div class="bar-col" title="' + Ly.fmtDate(w.ds) + '"><b>' + (w.min || '') + '</b><i style="height:' + Math.max(4, Math.round(w.min / maxMin * 82)) + '%;' + (w.ds === Ly.today() ? 'background:linear-gradient(to top,var(--good),var(--accent))' : '') + '"></i><span>' + KISA_GUNLER[Ly.parseDate(w.ds).getDay()] + '</span></div>').join('') + '</div>';
     const historyCard = Ly.card('Seans geçmişi', history.length ? '<div class="timer-history">' + history.map(s => '<div class="exam-row" data-focus="' + Ly.esc(s.id) + '"><div class="exam-date"><b>' + Ly.minutes(s.sn) + '</b><span>' + (s.sn >= 3600 ? 'saat' : 'dk') + '</span></div><div class="exam-main"><div class="exam-name">' + Ly.esc(s.ders || 'Ders') + '</div><div class="exam-meta">' + Ly.fmtDate(s.gun || Ly.dateStr(new Date(s.baslangic || Date.now()))) + ' · ' + Ly.clockFmt(s.sn) + '</div></div><button class="task-more" type="button" data-delete-session="' + Ly.esc(s.id) + '" aria-label="Seansı sil">' + Ly.icon('trash', 'icon-sm') + '</button></div>').join('') + '</div>' : Ly.empty('timer', 'Henüz seans yok', 'İlk kronometre seansını başlat; süre otomatik kaydedilsin.'), {});
-    const notlarCard = Ly.card('İpuçları', '<div class="stack"><div class="install-guide"><b>1</b><div><b>Tek ekran kuralı.</b> Kronometre çalışırken başka sekme açma; dağılan dikkat geri gelmez.</div></div><div class="install-guide"><b>2</b><div><b>Kısa molalar.</b> 25/5 veya 50/10 ritmi zihni taze tutar.</div></div><div class="install-guide"><b>3</b><div><b>Uyku önemlidir.</b> 7 saat altı uyku, ertesi gün verimini düşürür.</div></div></div><button class="btn btn-soft block btn-sm mt-3" type="button" data-go="saglik">' + Ly.icon('heart', 'icon-sm') + 'Uyku ve mood takibi</button>');
+    const notlarCard = Ly.card('İpuçları', '<div class="stack timer-tips"><div class="install-guide"><b>1</b><div><b>Tek ekran kuralı.</b><span class="timer-tip-text">Kronometre çalışırken başka sekme açma; dağılan dikkat geri gelmez.</span></div></div><div class="install-guide"><b>2</b><div><b>Kendi ritmini bul.</b><span class="timer-tip-text">İstediğin kadar çalış, ihtiyaç duyduğunda kısa mola ver. Süre senin kontrolünde.</span></div></div><div class="install-guide"><b>3</b><div><b>Uyku önemlidir.</b><span class="timer-tip-text">7 saat altı uyku, ertesi gün verimini düşürür.</span></div></div></div><button class="btn btn-soft block btn-sm mt-3" type="button" data-go="saglik">' + Ly.icon('heart', 'icon-sm') + 'Uyku ve mood takibi</button>');
     return '<div class="page-head"><div><div class="page-title">Kronometre</div><div class="page-sub">Bugün ' + Ly.minutes(st.todaySn) + ' · bu hafta ' + Ly.minutes(st.weekSn) + ' · seri ' + Ly.streak() + ' gün</div></div>' +
       '<div class="actions"><span class="pill">' + Ly.icon('flame', 'icon-sm') + Ly.bestStreak() + ' gün en iyi</span><button class="btn btn-soft btn-sm" type="button" data-go="analiz">' + Ly.icon('chart', 'icon-sm') + 'Analiz</button></div></div>' +
       '<div class="focus-wrap">' + timer +
