@@ -556,8 +556,8 @@
     var msgs = (Array.isArray(c.mesajlar) ? c.mesajlar : []).slice(-60).map(function (m) {
       return {
         r: m.r, t: String(m.t || '').slice(0, 12000), z: m.z || 0,
-        kaynaklar: Array.isArray(m.kaynaklar) ? m.kaynaklar.slice(0, 8) : undefined,
-        hata: m.hata || undefined
+        kaynaklar: Array.isArray(m.kaynaklar) ? m.kaynaklar.slice(0, 8) : [],
+        hata: m.hata || ''
       };
     });
     return { id: c.id, baslik: String(c.baslik || 'Sohbet').slice(0, 120), mesajlar: msgs, pinned: !!c.pinned, olusturma: c.olusturma || 0, guncelleme: c.guncelleme || c.u || 0 };
@@ -634,7 +634,7 @@
   }
   function readRemote(name) {
     return window.FB.getDoc(docRef(name)).then(function (snap) {
-      return snap && snap.exists() ? { exists: true, data: snap.data() || {} } : { exists: false, data: {} };
+      return snap && snap.exists ? { exists: true, data: snap.data() || {} } : { exists: false, data: {} };
     });
   }
   function writeRemote(sec, data) {
@@ -646,7 +646,7 @@
   async function importLegacyAiDoc() {
     try {
       var snap = await window.FB.getDoc(window.FB.doc(window.FB.db, 'users/' + sync.uid + '/veri/' + AI_LEGACY_DOC));
-      if (!snap.exists()) return false;
+      if (!snap.exists) return false;
       var d = snap.data() || {};
       if (!Ly.state.aiAyar.model && d.geminiModel) Ly.state.aiAyar.model = d.geminiModel;
       if (!Ly.state.aiAyar.model && d.model) Ly.state.aiAyar.model = d.model;
@@ -812,7 +812,7 @@
       var ref = docRef(sec.name);
       var unsub = window.FB.onSnapshot(ref, function (snap) {
         if (!snap || snap.metadata.hasPendingWrites) return;
-        if (!snap.exists()) return;
+        if (!snap.exists) return;
         var before = hash(payload(sec));
         applyRemote(sec, snap.data() || {});
         if (sec.kind === 'tombstones') filterTombstonedLocal();

@@ -432,8 +432,10 @@ Ly.pages.konular = Object.assign({}, Ly.pages.konular, {
           const m = MUF.find(x => x.ders === ders && x.tur === (Ly.params.tur === 'AYT' ? 'AYT' : 'TYT'));
           if (m) {
             const p = Ly.konuPct(m), s = Ly.konuSay(m);
-            group.querySelector('[data-konu-bar]').style.width = p + '%';
-            group.querySelector('[data-konu-pct]').textContent = '%' + p;
+            const bar = group.querySelector('[data-konu-bar]');
+            const pct = group.querySelector('[data-konu-pct]');
+            if (bar) bar.style.width = p + '%';
+            if (pct) pct.textContent = '%' + p;
             const sub = group.querySelector('.card-sub');
             if (sub) sub.textContent = s[0] + ' çalışılmadı · ' + s[1] + ' bitti · ' + s[2] + ' tamam';
           }
