@@ -365,34 +365,32 @@ Ly.rebuildTasks = function (opts) {
     // Günlük video kısıtı kaldırıldı; kaynak ilerleme yalnızca tamamlanan videolarla gösterilir.
     // Günlük görevler Haftalık Program ve elle eklenen görevlerden gelir.
   });
-  if (S.ayar.otomatikPlan !== false) {
-    Object.values(S.elleGorevler || {}).forEach(g => {
-      if (!g || g.s) return;
-      out.push({
-        id: g.id || Ly.uid(), tarih: g.tarih || bg, metin: g.metin || 'Görev',
-        kaynakId: null, videoNos: [], linkler: Array.isArray(g.linkler) ? g.linkler.filter(l => Ly.safeUrl(l.url)) : [],
-        tur: 'elle', bitti: !!g.bitti, bitisGun: g.bitisGun || null, u: g.u || 0
-      });
+  Object.values(S.elleGorevler || {}).forEach(g => {
+    if (!g || g.s) return;
+    out.push({
+      id: g.id || Ly.uid(), tarih: g.tarih || bg, metin: g.metin || 'Görev',
+      kaynakId: null, videoNos: [], linkler: Array.isArray(g.linkler) ? g.linkler.filter(l => Ly.safeUrl(l.url)) : [],
+      tur: 'elle', bitti: !!g.bitti, bitisGun: g.bitisGun || null, u: g.u || 0
     });
-    Object.keys(S.program || {}).forEach(m => {
-      const hafta = S.program[m];
-      if (!Array.isArray(hafta)) return;
-      hafta.forEach((liste, i) => {
-        if (!Array.isArray(liste)) return;
-        const ds = Ly.addDays(m, i);
-        liste.forEach(it => {
-          if (!it || !it.id || it.s) return;
-          const info = (S.programTamam || {})[it.id];
-          out.push({
-            id: 'program_' + it.id, tarih: ds, metin: it.metin || 'Program',
-            kaynakId: null, videoNos: [], linkler: [], tur: 'program', progId: it.id,
-            bitti: !!(info && info.bitti), bitisGun: info ? info.g : null,
-            u: it.u || (info && info.u) || 0
-          });
+  });
+  Object.keys(S.program || {}).forEach(m => {
+    const hafta = S.program[m];
+    if (!Array.isArray(hafta)) return;
+    hafta.forEach((liste, i) => {
+      if (!Array.isArray(liste)) return;
+      const ds = Ly.addDays(m, i);
+      liste.forEach(it => {
+        if (!it || !it.id || it.s) return;
+        const info = (S.programTamam || {})[it.id];
+        out.push({
+          id: 'program_' + it.id, tarih: ds, metin: it.metin || 'Program',
+          kaynakId: null, videoNos: [], linkler: [], tur: 'program', progId: it.id,
+          bitti: !!(info && info.bitti), bitisGun: info ? info.g : null,
+          u: it.u || (info && info.u) || 0
         });
       });
     });
-  }
+  });
   const seen = new Set();
   S.gorevler = out.filter(g => {
     if (!g || !g.id || seen.has(g.id)) return false;
