@@ -248,11 +248,9 @@ Ly.normalize = function (raw, uid) {
     if (!k.id) k.id = Ly.uid();
     if (!k.ders) k.ders = 'Diğer';
     k.toplamVideo = Math.max(0, parseInt(k.toplamVideo, 10) || (Array.isArray(k.videolar) ? k.videolar.length : 0));
-    k.gunlukVideo = Math.max(1, parseInt(k.gunlukVideo, 10) || 1);
     if (!Array.isArray(k.gunler) || !k.gunler.length) k.gunler = [1, 2, 3, 4, 5];
     if (!Array.isArray(k.videolar)) k.videolar = [];
     if (!k.baslangic) k.baslangic = Ly.today();
-    if (k.gunlukVideo > 12) k.gunlukVideo = 12;
   });
   s.elleGorevler = s.elleGorevler || {};
   Object.values(s.elleGorevler).forEach(g => {
@@ -359,33 +357,13 @@ Ly.rebuildTasks = function (opts) {
     if (k.s === 1) return;
     const done = Ly.sourceDoneSet(k);
     const doneMap = (S.kaynakTamam || {})[k.id] || {};
-    const kalan = [];
-    for (let n = 1; n <= k.toplamVideo; n++) if (!done.has(n)) kalan.push(n);
     Object.keys(doneMap).forEach(no => {
       const info = doneMap[no];
       if (!info || !info.bitti) return;
       out.push(Ly.makeSourceTask(k, [+no], info.g || bg, info));
     });
-    if (!kalan.length || !Array.isArray(k.gunler) || !k.gunler.length || !k.gunlukVideo) return;
-    const hedefTarih = k.baslangic && k.baslangic > today ? k.baslangic : today;
-    let d = Ly.parseDate(hedefTarih);
-    let i = 0, guard = 0;
-    const horizon = Math.max(7, Math.min(60, S.ayar.planHorizon || 14));
-    while (i < kalan.length && guard++ < 500) {
-      const ds = Ly.dateStr(d);
-      if (k.gunler.includes(d.getDay()) && Ly.daysBetween(today, ds) <= horizon) {
-        const bugunBiten = out.filter(t => t.kaynakId === k.id && t.bitti && t.bitisGun === ds)
-          .reduce((sum, t) => sum + t.videoNos.length, 0);
-        const kota = Math.max(0, k.gunlukVideo - (ds === today ? bugunBiten : 0));
-        if (kota > 0) {
-          const nos = kalan.slice(i, i + kota);
-          out.push(Ly.makeSourceTask(k, nos, ds, null));
-          i += nos.length;
-        }
-      }
-      d.setDate(d.getDate() + 1);
-      if (Ly.daysBetween(today, Ly.dateStr(d)) > horizon + 2) break;
-    }
+    // Günlük video kısıtı kaldırıldı; kaynak ilerleme yalnızca tamamlanan videolarla gösterilir.
+    // Günlük görevler Haftalık Program ve elle eklenen görevlerden gelir.
   });
   if (S.ayar.otomatikPlan !== false) {
     Object.values(S.elleGorevler || {}).forEach(g => {

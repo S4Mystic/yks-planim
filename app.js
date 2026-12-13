@@ -411,13 +411,10 @@ Ly.openSourceSheet = function (existing) {
       '<div class="grid grid-2"><div class="field"><label class="label" for="ksName">Kaynak adı</label><input id="ksName" name="name" required maxlength="100" placeholder="Örn. TYT Matematik Kampı" value="' + Ly.esc(k && k.ad || '') + '"></div>' +
       '<div class="field"><label class="label" for="ksLesson">Ders</label><select id="ksLesson" name="lesson">' + Ly.DERSLER.map(d => '<option ' + (k && k.ders === d ? 'selected' : '') + '>' + Ly.esc(d) + '</option>').join('') + '</select></div></div>' +
       '<div class="grid grid-2"><div class="field"><label class="label" for="ksTotal">Toplam video</label><input id="ksTotal" name="total" type="number" min="1" max="5000" inputmode="numeric" value="' + Ly.esc(k && k.toplamVideo || '') + '" placeholder="120"></div>' +
-      '<div class="field"><label class="label" for="ksDaily">Günde kaç video</label><input id="ksDaily" name="daily" type="number" min="1" max="12" inputmode="numeric" value="' + Ly.esc(k && k.gunlukVideo || 2) + '"></div></div>' +
-      '<div class="grid grid-2"><div class="field"><label class="label" for="ksStart">Başlangıç tarihi</label><input id="ksStart" name="start" type="date" value="' + Ly.esc(k && k.baslangic || Ly.today()) + '"></div>' +
-      '<div class="field"><label class="label" for="ksPosition">Kaldığın video <span class="muted">(ilk N tamam)</span></label><input id="ksPosition" name="position" type="number" min="0" max="5000" inputmode="numeric" value="' + (isEdit ? currentDone : 0) + '" placeholder="0"></div></div>' +
+      '<div class="field"><label class="label" for="ksStart">Başlangıç tarihi</label><input id="ksStart" name="start" type="date" value="' + Ly.esc(k && k.baslangic || Ly.today()) + '"></div></div>' +
       '<div class="field"><span class="label">Çalışılacak günler</span><div class="chips" id="ksDays">' + days + '</div></div>' +
       '<div class="field"><label class="label" for="ksLink">Kurs / oynatma listesi bağlantısı <span class="muted">(isteğe bağlı)</span></label><input id="ksLink" name="link" type="url" placeholder="https://youtube.com/playlist?list=…" value="' + Ly.esc(k && k.link || '') + '"></div>' +
-      '<div class="field"><label class="label" for="ksVideos">Video listesi <span class="muted">(isteğe bağlı, her satır bir video)</span></label><textarea id="ksVideos" name="videos" rows="5" placeholder="1. Limit | https://youtu.be/…\n2. Süreklilik | https://youtu.be/…">' + Ly.esc(videoLines) + '</textarea><div class="field-hint">Başlık ve linki “|” ile ayır. Liste doldurursan toplam video otomatik hesaplanır.</div></div>' +
-      '<p class="field-hint">' + (isEdit ? '“Kaldığın video” değerine kadar olan videolar tamamlandı sayılır.' : 'Kampın ortasından başlıyorsan kaldığın videoyu yaz; önceki videolar tamamlanmış sayılır ve plan kalanlardan devam eder.') + '</p>' +
+      '<p class="field-hint">Toplam videoyu ve çalışma günlerini gir; plan sana göre günlere dağılır. Kaldığın yerden devam edebilirsin.</p>' +
       '</form>',
     foot: '<button class="btn btn-soft" type="button" data-sheet-close>Vazgeç</button><button class="btn" type="submit" form="sourceForm">' + (isEdit ? 'Kaydet' : 'Kaynağı ekle') + '</button>',
     onOpen(sheet) {
@@ -426,23 +423,16 @@ Ly.openSourceSheet = function (existing) {
         const f = ev.target, fd = new FormData(f);
         const name = String(fd.get('name') || '').trim();
         if (!name) return Ly.toast('Kaynak adını yaz.', { type: 'bad' });
-        const lines = String(fd.get('videos') || '').split('\n').map(s => s.trim()).filter(Boolean);
-        const videos = lines.map(x => {
-          const url = x.match(/https?:\/\/\S+/);
-          return { baslik: url ? x.replace(url[0], '').replace(/\|/g, '').trim() : x.replace(/\|/g, '').trim(), link: url ? url[0] : '' };
-        });
-        const total = videos.length || parseInt(fd.get('total'), 10) || 1;
-        const daily = Math.max(1, parseInt(fd.get('daily'), 10) || 1);
+        const total = Math.max(1, parseInt(fd.get('total'), 10) || 1);
         const daysSel = [...f.querySelectorAll('input[name=days]:checked')].map(x => +x.value);
         const start = String(fd.get('start') || Ly.today());
         if (!daysSel.length) return Ly.toast('En az bir çalışma günü seç.', { type: 'bad' });
-        const pos = Math.max(0, Math.min(total, parseInt(fd.get('position'), 10) || 0));
         const id = isEdit ? k.id : Ly.uid();
         const old = isEdit ? k : {};
         const source = Object.assign({}, old, {
           id, ders: String(fd.get('lesson') || 'Diğer'), ad: name,
-          link: Ly.safeUrl(fd.get('link')), toplamVideo: total, gunlukVideo: daily,
-          baslangic: start, gunler: daysSel, videolar: videos,
+          link: Ly.safeUrl(fd.get('link')), toplamVideo: total,
+          baslangic: start, gunler: daysSel, videolar: [],
           u: Ly.now(), s: 0
         });
         if (isEdit) {
@@ -450,16 +440,6 @@ Ly.openSourceSheet = function (existing) {
           if (idx >= 0) Ly.state.kaynaklar[idx] = source;
         } else Ly.state.kaynaklar.push(source);
         if (!Ly.state.kaynakTamam[id]) Ly.state.kaynakTamam[id] = {};
-        for (let n = 1; n <= total; n++) {
-          if (n <= pos) {
-            if (!Ly.state.kaynakTamam[id][n] || !Ly.state.kaynakTamam[id][n].bitti) Ly.state.kaynakTamam[id][n] = { u: Ly.now(), bitti: true, g: start < Ly.today() ? start : Ly.today() };
-          } else if (isEdit && Ly.state.kaynakTamam[id][n] && Ly.state.kaynakTamam[id][n].bitti && pos === 0 && currentDone === 0) {
-            delete Ly.state.kaynakTamam[id][n];
-          }
-        }
-        if (isEdit) {
-          for (let n = total + 1; n <= Math.max(total + 20, (old.toplamVideo || 0)); n++) delete Ly.state.kaynakTamam[id][n];
-        }
         Ly.rebuildTasks({ save: false }); Ly.save(); Ly.closeSheet();
         Ly.toast(isEdit ? 'Kaynak güncellendi' : 'Kaynak eklendi ve planlandı', { type: 'good' });
         Ly.renderPage();
@@ -509,7 +489,7 @@ Ly.pages.kaynaklar = Object.assign({}, Ly.pages.kaynaklar, {
         const days = GUNLER.filter(g => (k.gunler || []).includes(g.k)).map(g => g.kisa).join(' · ');
         const nextTask = (S.gorevler || []).find(g => g.kaynakId === k.id && !g.bitti);
         return Ly.card('', '<div class="source-top"><div style="flex:1;min-width:0"><div class="source-title">' + Ly.esc(k.ad) + '</div><div class="source-sub">' + Ly.esc(k.ders) + (k.link ? ' · <a href="' + Ly.esc(Ly.safeUrl(k.link)) + '" target="_blank" rel="noopener">kurs linki ' + Ly.icon('external', 'icon-sm') + '</a>' : '') + '</div></div>' + Ly.badge(p.pct + '%', p.pct >= 100 ? 'good' : '') + '</div>' +
-          '<div class="source-metrics"><div class="source-metric"><b>' + p.done + '<span class="muted text-sm"> / ' + p.total + '</span></b><span>video</span></div><div class="source-metric"><b>' + (k.gunlukVideo || 1) + '</b><span>günlük</span></div><div class="source-metric"><b>' + (next || '✓') + '</b><span>sıradaki</span></div><div class="source-metric"><b style="font-size:12px">' + Ly.esc(nextTask ? Ly.relativeDay(nextTask.tarih) : 'Bitti') + '</b><span>plan</span></div></div>' +
+          '<div class="source-metrics"><div class="source-metric"><b>' + p.done + '<span class="muted text-sm"> / ' + p.total + '</span></b><span>video</span></div><div class="source-metric"><b>' + (next || '✓') + '</b><span>sıradaki</span></div><div class="source-metric"><b style="font-size:12px">' + Ly.esc(nextTask ? Ly.relativeDay(nextTask.tarih) : 'Bitti') + '</b><span>plan</span></div></div>' +
           '<div class="bar mt-3"><i style="width:' + p.pct + '%"></i></div>' +
           '<div class="source-sub mt-3">' + Ly.icon('calendar', 'icon-sm') + ' ' + Ly.esc(days) + ' · ' + Ly.esc(Ly.fmtShort(k.baslangic || Ly.today())) + ' başlangıç</div>' +
           '<div class="source-actions">' +
@@ -519,8 +499,8 @@ Ly.pages.kaynaklar = Object.assign({}, Ly.pages.kaynaklar, {
               '<button class="btn btn-ghost btn-sm" type="button" data-archive-source="' + Ly.esc(k.id) + '">' + Ly.icon('trash', 'icon-sm') + 'Arşivle</button>') +
           '</div>', { cls: 'source-card' });
       }).join('') + '</div>' : Ly.empty('layers', gorunum === 'arsiv' ? 'Arşiv boş' : 'Henüz kaynak yok', gorunum === 'arsiv' ? 'Arşivlediğin kaynaklar burada görünür.' : 'Bir video kampı eklediğinde videolar çalışma günlerine otomatik bölünür. Kaldığın yerden devam edebilirsin.', '<button class="btn btn-sm" type="button" data-new-source>İlk kaynağı ekle</button>')) +
-      '<div class="grid grid-2 mt-4">' + Ly.card('Nasıl çalışır?', '<p class="field-hint">• Kaynak eklerken kaldığın videoyu gir; önceki videolar tamamlanmış sayılır.<br>• Her çalışma gününe günlük video kotası kadar görev düşer.<br>• “Sonraki videoyu bitir” ile hızlı ilerleyebilirsin.<br>• Bitirmediğin görevler kaybolmaz; plan yenilenirken sıradaki boş güne taşınır.</p>') +
-      Ly.card('Tempo önerisi', '<div class="health-metric"><div class="health-ico">' + Ly.icon('target') + '</div><div><div class="health-val">' + (S.profil.gunlukVideoHedef || 2) + ' video</div><div class="health-lbl">günlük genel video hedefi</div></div></div><div class="health-metric"><div class="health-ico">' + Ly.icon('clock') + '</div><div><div class="health-val">' + Math.round((S.profil.gunlukDakikaHedef || 240) / 60) + ' saat</div><div class="health-lbl">günlük odak hedefi</div></div></div><p class="field-hint mt-3">Tempo, tükenmişlik değil istikrar üzerine kurulu. Hedefi tutturamadığın gün planı silmek yerine 1 video ile devam et.</p>') + '</div>';
+      '<div class="grid grid-2 mt-4">' + Ly.card('Nasıl çalışır?', '<p class="field-hint">• Kaynak eklerken toplam video sayısını ve çalışma günlerini gir; plan sana göre günlere dağılır.<br>• “Sonraki videoyu bitir” ile sırayla ilerleyebilirsin.<br>• Bitirmediğin görevler kaybolmaz; plan yenilenirken sıradaki boş güne taşınır.</p>') +
+      Ly.card('Haftalık program', '<p class="field-hint">Program sayfasından her güne ders, soru veya tekrar maddesi ekleyebilirsin. Bu maddeler de otomatik görev düşer.</p><button class="btn btn-soft btn-sm" type="button" data-go="program">Programa git</button>') + '</div>';
   },
   mount(view) {
     bindApp(view);
@@ -704,7 +684,7 @@ Ly.focusCancel = async function () {
   if (!a) return;
   const sn = Ly.focusElapsed();
   if (sn > 60) {
-    const ok = await Ly.confirm({ title: 'Odaktan çık', message: Ly.minutes(sn) + ' çalıştın. Bu süre kaydedilsin mi?', confirmText: 'Kaydet ve bitir', cancelText: 'Vazgeç' });
+    const ok = await Ly.confirm({ title: 'Kronometreden çık', message: Ly.minutes(sn) + ' çalıştın. Bu süre kaydedilsin mi?', confirmText: 'Kaydet ve bitir', cancelText: 'Vazgeç' });
     if (!ok) return;
     Ly.focusFinish();
   } else {
@@ -777,8 +757,8 @@ Ly.pages.kronometre = Object.assign({}, Ly.pages.kronometre, {
     const dersSecim = Ly.DERSLER.map(d => '<option>' + Ly.esc(d) + '</option>').join('');
     const timer =
       '<section class="card timer-card">' +
-        (a ? '<div class="row" style="justify-content:center;gap:8px"><span class="badge">' + Ly.icon('timer', 'icon-sm') + Ly.esc(a.ders) + '</span><span class="pill">' + Ly.minutes(elapsed) + ' çalışıldı</span></div>' : '<div class="badge">' + Ly.icon('timer', 'icon-sm') + 'Kronometre</div>') +
-        '<div class="timer-ring" style="--p:0"><div class="timer-inner"><div class="timer-time" id="focusTime">' + Ly.clockFmt(elapsed) + '</div><div class="timer-state" id="focusState">' + (a ? (a.devam ? 'çalışıyor' : 'duraklatıldı') : 'hazır') + '</div><div class="timer-sub" id="focusSub">' + (a ? Ly.esc(a.ders || '') : 'Başlatmak için ders seç') + '</div></div></div>' +
+        (a ? '<div class="row" style="justify-content:center;gap:8px"><span class="badge">' + Ly.icon('timer', 'icon-sm') + Ly.esc(a.ders) + '</span><span class="pill">' + Ly.minutes(elapsed) + ' çalışıldı</span></div>' : '<div class="row" style="justify-content:center;gap:8px"><span class="badge">' + Ly.icon('timer', 'icon-sm') + 'Kronometre</span><span class="pill">00:00</span></div>') +
+        '<div class="timer-ring" style="--p:0"><div class="timer-inner"><div class="timer-time" id="focusTime">' + Ly.clockFmt(elapsed) + '</div><div class="timer-state" id="focusState">' + (a ? (a.devam ? 'çalışıyor' : 'duraklatıldı') : 'hazır') + '</div><div class="timer-sub" id="focusSub">' + (a ? Ly.esc(a.ders || '') : 'Ders seç ve başlat') + '</div></div></div>' +
         (a
           ? '<div class="timer-actions">' +
               (a.devam ? '<button class="btn btn-soft" type="button" data-focus-pause>' + Ly.icon('pause') + 'Duraklat</button>' : '<button class="btn" type="button" data-focus-resume>' + Ly.icon('play') + 'Devam et</button>') +
@@ -823,7 +803,10 @@ Ly.pages.kronometre = Object.assign({}, Ly.pages.kronometre, {
       const a = Ly.state && Ly.state.aktifSayac;
       const t = document.getElementById('focusTime');
       const s = document.getElementById('focusState');
-      if (a && t) { t.textContent = Ly.clockFmt(Ly.focusElapsed()); if (s) s.textContent = a.devam ? 'çalışıyor' : 'duraklatıldı'; }
+      const sub = document.getElementById('focusSub');
+      if (t) t.textContent = Ly.clockFmt(a ? Ly.focusElapsed() : 0);
+      if (s) s.textContent = a ? (a.devam ? 'çalışıyor' : 'duraklatıldı') : 'hazır';
+      if (sub) sub.textContent = a ? Ly.esc(a.ders || '') : 'Ders seç ve başlat';
     };
     tickTock();
     window._lyKronometreTick = setInterval(tickTock, 1000);
@@ -921,7 +904,7 @@ Ly.renderSearch = function (q) {
   let html = '', cat = '';
   list.forEach((x, i) => {
     if (x.cat !== cat) { cat = x.cat; html += '<div class="search-group">' + Ly.esc(cat) + '</div>'; }
-    html += '<button class="search-item" type="button" data-search-result="' + i + '">' + Ly.icon(x.icon, 'icon-sm') + '<span style="flex:1"><b style="display:block;font-weight:650">' + Ly.esc(x.title) + '</b>' + (x.sub ? '<span class="text-xs muted">' + Ly.esc(x.sub) + '</span>' : '') + '</span>' + (x.focus ? '<span class="kbd">git</span>' : '') + '</button>';
+    html += '<button class="search-item" type="button" data-search-result="' + i + '">' + Ly.icon(x.icon, 'icon-sm') + '<span style="flex:1"><b style="display:block;font-weight:650">' + Ly.esc(x.title) + '</b>' + (x.sub ? '<span class="text-xs muted">' + Ly.esc(x.sub) + '</span>' : '') + '</span></button>';
   });
   box.innerHTML = html;
   Ly.currentSearchResults = list;

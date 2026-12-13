@@ -1173,7 +1173,7 @@
       var p = raw && raw.profil ? raw.profil : {};
       var cd = Ly.daysBetween(Ly.today(), p.sinavTarihi || '2027-06-19');
       var days = $('authDays'); if (days) days.textContent = Math.max(0, cd);
-      var target = $('authTarget'); if (target) target.textContent = 'TIP';
+      var target = $('authTarget'); if (target) target.textContent = 'HEDEF';
       var streak = $('authStreak');
       if (streak) {
         var st = 0;
@@ -1184,7 +1184,7 @@
         } catch (e) {}
         streak.textContent = st || '—';
       }
-      var quote = $('authQuote'); if (quote && Ly.quote) { var q = Ly.quote(); quote.innerHTML = Ly.esc(q[0]).replace('hekim', '<em>hekim</em>'); }
+      var quote = $('authQuote'); if (quote && Ly.quote) { var q = Ly.quote(); quote.innerHTML = Ly.esc(q[0]); }
       var banner = $('verifyBanner');
       if (banner) {
         var u = window.FB && window.FB.auth && window.FB.auth.currentUser;
@@ -1587,7 +1587,7 @@
       var raw = Ly.readJson(Ly.store.guest) || Ly.readJson(Ly.store.legacy);
       var p = raw && raw.profil ? raw.profil : {};
       var cd = Math.max(0, Ly.daysBetween(Ly.today(), p.sinavTarihi || '2027-06-19'));
-      if (count) count.innerHTML = Ly.icon('target', 'icon-sm') + '<b>Hedef</b> tıp · ' + cd + ' gün';
+      if (count) count.innerHTML = Ly.icon('target', 'icon-sm') + '<b>Hedef</b> · ' + cd + ' gün';
       var foot = $('splashFoot'); if (foot) foot.textContent = 'Bağlantı kuruluyor';
       setTimeout(function () {
         var skip = $('splashSkip');

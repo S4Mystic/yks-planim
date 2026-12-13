@@ -254,8 +254,8 @@ function buildContext() {
   if (c.kisisel !== false) {
     var p = S.profil || {};
     add('KULLANICI');
-    add('Ad: ' + (p.ad || 'belirtilmedi') + ' · Alan: ' + (p.alan || 'SAY') + ' · Hedef: ' + (p.universite || 'Tıp Fakültesi') + ' / ' + (p.bolum || 'Tıp') + (p.hedefSiralama ? ' · ilk ' + p.hedefSiralama : '') + '.');
-    add('Hedef netler: TYT ' + (p.tytHedef || '—') + ' · AYT ' + (p.aytHedef || '—') + ' · Günlük hedef: ' + (p.gunlukDakikaHedef || 240) + ' dk, ' + (p.gunlukVideoHedef || 2) + ' video.');
+    add('Ad: ' + (p.ad || 'belirtilmedi') + ' · Alan: ' + (p.alan || '—') + ' · Hedef: ' + (p.universite || '—') + ' / ' + (p.bolum || '—') + (p.hedefSiralama ? ' · hedef sıralama ' + p.hedefSiralama : '') + '.');
+    add('Hedef netler: TYT ' + (p.tytHedef || '—') + ' · AYT ' + (p.aytHedef || '—') + ' · Günlük hedef: ' + (p.gunlukDakikaHedef || 240) + ' dk.');
     if (p.motto) add('Motto: ' + p.motto);
 
     var tasks = Ly.taskToday ? Ly.taskToday() : [];
@@ -301,7 +301,7 @@ function buildContext() {
 }
 
 function systemPrompt() {
-  var base = 'Sen Ecoli AI\'sun; Lyrica uygulamasında YKS 2027 tıp hedefi olan bir öğrencinin çalışma koçusun. ' +
+  var base = 'Sen Ecoli AI\'sun; Lyrica uygulamasındaki bir öğrencinin çalışma koçusun. ' +
     'Türkçe, sıcak ama abartısız konuş. Kullanıcıyı suçlama, korkutma, tıbbi teşhis koyma. ' +
     'Somut sayı, süre ve sıralı adımlar ver. Kullanıcının verilerine dayan; veri yoksa varsayım yaptığını söyle. ' +
     'Güncel veya doğrulanması gereken bilgide arama sonuçlarını kullan ve kaynakları belirt. ' +
@@ -1254,7 +1254,7 @@ Ly.aiSettingsHtml = function () {
     '</form></section>' +
 
     '<section class="card"><div class="between wrap"><div><div class="card-title">Ecoli AI\'nun hafızası</div><div class="card-sub">Yeni sohbetlerde hatırlamasını istediğin kısa notlar.</div></div><span class="badge neutral">' + memory.length + ' not</span></div>' +
-      '<form id="aiMemoryForm" class="row mt-3"><input id="aiMemoryInput" name="memory" maxlength="500" placeholder="Örn: Hacettepe tıp hedefim; geometride zorlanıyorum" aria-label="Yeni hafıza notu"><button class="btn btn-soft btn-sm" type="submit">' + Ly.icon('plus', 'icon-sm') + 'Ekle</button></form>' +
+      '<form id="aiMemoryForm" class="row mt-3"><input id="aiMemoryInput" name="memory" maxlength="500" placeholder="Örn: Geometride zorlanıyorum; sabahları çalışmakta zorlanıyorum" aria-label="Yeni hafıza notu"><button class="btn btn-soft btn-sm" type="submit">' + Ly.icon('plus', 'icon-sm') + 'Ekle</button></form>' +
       (memory.length ? '<div class="mt-3">' + memory.slice(0, 30).map(function (m) {
         return '<div class="memory-item"><span>' + escapeHtml(m.metin || m.t || '') + '</span><button type="button" data-ai-memory-remove="' + escapeHtml(m.id) + '" aria-label="Hafıza notunu sil">' + Ly.icon('x', 'icon-sm') + '</button></div>';
       }).join('') + '</div>' : '<div class="empty" style="border:0;padding:20px"><div class="empty-icon">' + Ly.icon('brain', 'icon-lg') + '</div><h3>Hafıza boş</h3><p>Sohbetlerde “Hatırla” düğmesiyle veya buradan not ekle.</p></div>') +

@@ -628,7 +628,7 @@ Ly.openCardSheet = function (existing) {
     body: '<form id="cardForm" class="stack">' +
       '<div class="field"><label class="label" for="cdLesson">Ders</label><select id="cdLesson" name="lesson">' + Ly.DERSLER.map(d => '<option ' + (c && c.ders === d ? 'selected' : '') + '>' + Ly.esc(d) + '</option>').join('') + '</select></div>' +
       '<div class="field"><label class="label" for="cdFront">Ön yüz — soru / kavram</label><textarea id="cdFront" name="front" required maxlength="800" placeholder="Örn. Türevin tanımı nedir?">' + Ly.esc(c && c.on || '') + '</textarea></div>' +
-      '<div class="field"><label class="label" for="cdBack">Arka yüz — cevap</label><textarea id="cdBack" name="back" required maxlength="1600" placeholder="Cevap, formül veya kısa açıklama…">' + Ly.esc(c && c.arka || '') + '</textarea><div class="field-hint">Formül için $…$ veya $$…$$ kullanabilirsin.</div></div>' +
+      '<div class="field"><label class="label" for="cdBack">Arka yüz — cevap</label><textarea id="cdBack" name="back" required maxlength="1600" placeholder="Cevap, formül veya kısa açıklama…">' + Ly.esc(c && c.arka || '') + '</textarea></div>' +
       '<div class="field"><label class="label" for="cdBox">Başlangıç kutusu <span class="muted">(1 kolay, 5 zor)</span></label><select id="cdBox" name="box">' + [1, 2, 3, 4, 5].map(n => '<option ' + (c && c.kutu === n ? 'selected' : '') + '>' + n + '</option>').join('') + '</select></div>' +
       '</form>',
     foot: '<button class="btn btn-soft" type="button" data-sheet-close>Vazgeç</button><button class="btn" type="submit" form="cardForm">' + (c ? 'Kaydet' : 'Kart ekle') + '</button>',
@@ -730,7 +730,7 @@ Ly.openNoteSheet = function (existing) {
     body: '<form id="noteForm" class="stack">' +
       '<div class="field"><label class="label" for="ntTitle">Başlık</label><input id="ntTitle" name="title" required maxlength="140" placeholder="Örn. Türev kuralları" value="' + Ly.esc(n && n.baslik || '') + '"></div>' +
       '<div class="grid grid-2"><div class="field"><label class="label" for="ntLesson">Ders</label><select id="ntLesson" name="lesson">' + Ly.DERSLER.map(d => '<option ' + (n && n.ders === d ? 'selected' : '') + '>' + Ly.esc(d) + '</option>').join('') + '</select></div><div class="field"><label class="label" for="ntType">Tür</label><select id="ntType" name="type"><option value="not" ' + (n && n.tur === 'not' ? 'selected' : '') + '>Not</option><option value="formul" ' + (n && n.tur === 'formul' ? 'selected' : '') + '>Formül kartı</option></select></div></div>' +
-      '<div class="field"><label class="label" for="ntContent">İçerik</label><textarea id="ntContent" name="content" required rows="10" maxlength="12000" placeholder="Markdown ve $…$ matematik desteği var.">' + Ly.esc(n && n.icerik || '') + '</textarea><div class="field-hint">## Başlık, **kalın**, - madde, $x^2$ gibi ifadeler desteklenir.</div></div>' +
+      '<div class="field"><label class="label" for="ntContent">İçerik</label><textarea id="ntContent" name="content" required rows="10" maxlength="12000" placeholder="Markdown ile notunu yaz.">' + Ly.esc(n && n.icerik || '') + '</textarea><div class="field-hint">## Başlık, **kalın**, - madde gibi ifadeler desteklenir.</div></div>' +
       '<div class="field"><label class="label" for="ntTags">Etiketler <span class="muted">(virgülle)</span></label><input id="ntTags" name="tags" maxlength="160" placeholder="türev, formül, tekrar" value="' + Ly.esc(n && (n.etiketler || []).join(', ') || '') + '"></div>' +
       '<label class="switch"><input type="checkbox" id="ntPinned" ' + (n && n.pinned ? 'checked' : '') + '><i></i>Üste sabitle</label>' +
       '</form>',
@@ -839,27 +839,21 @@ Ly.deleteVideoNote = async function (id) {
 };
 Ly.pages.notlar = Object.assign({}, Ly.pages.notlar, {
   render(S, params) {
-    const tur = ['not', 'formul', 'video'].includes(params.tur) ? params.tur : 'hepsi';
+    const tur = ['not', 'formul'].includes(params.tur) ? params.tur : 'hepsi';
     const q = String(params.q || '');
     let notes = S.notlar.filter(n => n.s !== 1);
     if (tur === 'not' || tur === 'formul') notes = notes.filter(n => (n.tur || 'not') === tur);
-    if (tur === 'video') notes = [];
     if (q) notes = notes.filter(n => Ly.norm((n.baslik || '') + ' ' + (n.icerik || '') + ' ' + (n.etiketler || []).join(' ')).includes(Ly.norm(q)));
     notes.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.u || 0) - (a.u || 0));
-    const videos = (S.videoNotlari || []).filter(v => !q || Ly.norm((v.baslik || '') + ' ' + (v.not || '')).includes(Ly.norm(q))).sort((a, b) => (b.u || 0) - (a.u || 0));
-    const showVideos = tur === 'video';
     return '<div class="page-head"><div><div class="page-title">Notlar</div><div class="page-sub">' + S.notlar.length + ' not</div></div><div class="actions"><button class="btn btn-sm" type="button" data-new-note>' + Ly.icon('plus', 'icon-sm') + 'Yeni not</button></div></div>' +
       '<div class="tabs">' + [['hepsi', 'Tümü'], ['not', 'Notlar'], ['formul', 'Formüller']].map(x => '<button type="button" class="' + (tur === x[0] ? 'active' : '') + '" data-route-go="notlar?tur=' + x[0] + (q ? '&q=' + encodeURIComponent(q) : '') + '">' + x[1] + '</button>').join('') + '</div>' +
       '<form class="row mt-3" id="noteSearchForm" style="max-width:420px"><input type="search" id="noteSearch" placeholder="Notlarda ara…" value="' + Ly.esc(q) + '" class="input" style="height:50px"><button class="icon-btn" type="submit" aria-label="Ara">' + Ly.icon('search', 'icon-sm') + '</button></form>' +
-      (showVideos ? (videos.length ? '<div class="grid grid-2 mt-4">' + videos.map(v => '<article class="card" data-focus="' + Ly.esc(v.id) + '"><div class="between"><span class="badge ' + (v.izlendi ? 'good' : '') + '">' + (v.izlendi ? 'izlendi' : 'devam ediyor') + '</span><span class="text-xs muted">' + Ly.esc(v.ders || '') + '</span></div><div class="source-title mt-3">' + Ly.esc(v.baslik) + '</div><div class="source-sub">' + (v.saniye ? '⏱ ' + Ly.esc(v.zaman || Ly.clockFmt(v.saniye)) + ' · ' : '') + Ly.esc(Ly.relativeDay(Ly.dateStr(new Date(v.u || Date.now())))) + '</div>' + (v.not ? '<p class="note-preview" style="display:block;white-space:pre-wrap">' + Ly.esc(v.not) + '</p>' : '') + '<div class="source-actions"><a class="btn btn-soft btn-sm" href="' + Ly.esc(Ly.videoAt(v.url, v.saniye)) + '" target="_blank" rel="noopener noreferrer">' + Ly.icon('play', 'icon-sm') + 'İzle</a><button class="btn btn-ghost btn-sm" type="button" data-edit-video="' + Ly.esc(v.id) + '">' + Ly.icon('edit', 'icon-sm') + 'Düzenle</button><button class="btn btn-ghost btn-sm" type="button" data-delete-video="' + Ly.esc(v.id) + '">' + Ly.icon('trash', 'icon-sm') + '</button></div></article>').join('') + '</div>' : Ly.empty('play', 'Video notu yok', 'İzlediğin dersin kaldığın dakikasını ve önemli notları kaydet; sonra tek tıkla kaldığın yerden devam et.', '<button class="btn btn-sm" type="button" data-new-video-note>Video notu ekle</button>')) : (notes.length ? '<div class="grid grid-3 mt-4">' + notes.map(n => '<article class="card note-card" data-focus="' + Ly.esc(n.id) + '" data-note-open="' + Ly.esc(n.id) + '"><div class="between"><span class="badge ' + (n.tur === 'formul' ? 'warn' : '') + '">' + (n.tur === 'formul' ? 'formül' : 'not') + '</span>' + (n.pinned ? '<span class="accent-text">' + Ly.icon('pin', 'icon-sm') + '</span>' : '<span class="text-xs muted">' + Ly.timeAgo(n.u) + '</span>') + '</div><div class="note-title mt-3">' + Ly.esc(n.baslik) + '</div><div class="note-preview">' + Ly.esc(Ly.snippet(n.icerik, 150)) + '</div><div class="error-meta"><span class="tag">' + Ly.esc(n.ders || 'Diğer') + '</span>' + (n.etiketler || []).slice(0, 2).map(t => '<span class="tag">#' + Ly.esc(t) + '</span>').join('') + '</div></article>').join('') + '</div>' : Ly.empty('note', q ? 'Sonuç bulunamadı' : 'Henüz not yok', q ? 'Farklı bir kelimeyle ara.' : 'Ders notlarını, formülleri ve tekrar maddelerini buraya kaydet.', '<button class="btn btn-sm" type="button" data-new-note>İlk notu ekle</button>'))) +
+      (notes.length ? '<div class="grid grid-3 mt-4">' + notes.map(n => '<article class="card note-card" data-focus="' + Ly.esc(n.id) + '" data-note-open="' + Ly.esc(n.id) + '"><div class="between"><span class="badge ' + (n.tur === 'formul' ? 'warn' : '') + '">' + (n.tur === 'formul' ? 'formül' : 'not') + '</span>' + (n.pinned ? '<span class="accent-text">' + Ly.icon('pin', 'icon-sm') + '</span>' : '<span class="text-xs muted">' + Ly.timeAgo(n.u) + '</span>') + '</div><div class="note-title mt-3">' + Ly.esc(n.baslik) + '</div><div class="note-preview">' + Ly.esc(Ly.snippet(n.icerik, 150)) + '</div><div class="error-meta"><span class="tag">' + Ly.esc(n.ders || 'Diğer') + '</span>' + (n.etiketler || []).slice(0, 2).map(t => '<span class="tag">#' + Ly.esc(t) + '</span>').join('') + '</div></article>').join('') + '</div>' : Ly.empty('note', q ? 'Sonuç bulunamadı' : 'Henüz not yok', q ? 'Farklı bir kelimeyle ara.' : 'Ders notlarını, formülleri ve tekrar maddelerini buraya kaydet.', '<button class="btn btn-sm" type="button" data-new-note>İlk notu ekle</button>')) +
       '<div class="grid grid-2 mt-4">' + Ly.card('Not disiplini', '<div class="install-guide"><b>1</b><div>Her notun tek bir amacı olsun: tekrar etmek, formül ezberlemek veya yanlışı anlamak.</div></div><div class="install-guide"><b>2</b><div>Uzun kopya notlar yerine kendi cümlelerinle kısa özet yaz.</div></div><div class="install-guide"><b>3</b><div>Haftada bir notları gözden geçir; işe yaramayanı sil.</div></div>') + '</div>';
   },
   mount(view) {
     view.querySelectorAll('[data-new-note]').forEach(b => b.addEventListener('click', () => Ly.openNoteSheet()));
-    view.querySelectorAll('[data-new-video-note]').forEach(b => b.addEventListener('click', () => Ly.openVideoNoteSheet()));
     view.querySelectorAll('[data-note-open]').forEach(el => el.addEventListener('click', () => Ly.openNote(el.dataset.noteOpen)));
-    view.querySelectorAll('[data-edit-video]').forEach(b => b.addEventListener('click', () => { const v = Ly.state.videoNotlari.find(x => x.id === b.dataset.editVideo); if (v) Ly.openVideoNoteSheet(v); }));
-    view.querySelectorAll('[data-delete-video]').forEach(b => b.addEventListener('click', () => Ly.deleteVideoNote(b.dataset.deleteVideo)));
     const form = view.querySelector('#noteSearchForm');
     if (form) form.addEventListener('submit', ev => {
       ev.preventDefault();
@@ -1082,11 +1076,13 @@ Ly.pages.hedef = Object.assign({}, Ly.pages.hedef, {
     const kalanGun = Math.max(1, cd);
     const gerekli = Math.ceil(kalanVideo / kalanGun * 10) / 10;
     const topics = MUF.map(m => ({ m, pct: Ly.konuPct(m) }));
-    const konuPct = Ly.konuOverall('TYT') && Ly.konuOverall('AYT') ? Math.round((Ly.konuOverall('TYT') + Ly.konuOverall('AYT')) / 2) : Ly.konuOverall('TYT');
+    const tytPct = Ly.konuOverall('TYT');
+    const aytPct = Ly.konuOverall('AYT');
+    const konuPct = (tytPct && aytPct) ? Math.round((tytPct + aytPct) / 2) : (tytPct || aytPct);
     const tyt = Ly.latestExam('TYT'), ayt = Ly.latestExam('AYT');
     const tytNet = tyt ? Ly.examNet(tyt).net : 0, aytNet = ayt ? Ly.examNet(ayt).net : 0;
     return '<div class="page-head"><div><div class="page-title">Hedefim</div><div class="page-sub">2027 YKS · Hedef · ' + Math.max(0, cd) + ' gün</div></div><div class="actions"><button class="btn btn-soft btn-sm" type="button" data-open-ai="Hedefim ve mevcut durumuma göre 2027 YKS için gerçekçi bir yol haritası çıkar.">' + Ly.icon('sparkles', 'icon-sm') + 'Yol haritası</button></div></div>' +
-      '<section class="hero"><div class="between wrap" style="align-items:flex-start"><div style="flex:1;min-width:230px"><span class="badge">' + Ly.icon('target', 'icon-sm') + ' Hedefin</span><div class="hero-title">' + Ly.esc(p.universite || 'Hedefini belirle') + '</div><p class="hero-text mt-2">' + Ly.esc(p.bolum || 'Bölüm') + (p.hedefSiralama ? ' · ilk ' + Ly.esc(p.hedefSiralama) : '') + '</p><div class="hero-meta">' + Ly.pill('calendar', Ly.fmtDate(p.sinavTarihi)) + Ly.pill('flame', Ly.streak() + ' gün seri') + '</div></div>' + Ly.ring(Math.min(100, konuPct), '%' + konuPct, 'konu ilerlemesi', 124) + '</div></section>' +
+      '<section class="hero"><div class="between wrap" style="align-items:flex-start"><div style="flex:1;min-width:230px"><span class="badge">' + Ly.icon('target', 'icon-sm') + ' Hedefin</span><div class="hero-title">' + Ly.esc(p.universite || 'Hedefini belirle') + '</div><p class="hero-text mt-2">' + Ly.esc(p.bolum || 'Bölüm') + (p.hedefSiralama ? ' · ilk ' + Ly.esc(p.hedefSiralama) : '') + '</p><div class="hero-meta">' + Ly.pill('calendar', Ly.fmtDate(p.sinavTarihi)) + Ly.pill('flame', Ly.streak() + ' gün seri') + '</div></div>' + Ly.ring(Math.min(100, konuPct), '%' + konuPct, 'genel konu ilerlemesi', 124) + '</div></section>' +
       '<div class="grid grid-4 mt-4">' +
         '<div class="card"><div class="stat-lbl">Sınava kalan</div><div class="stat-num mt-1">' + Math.max(0, cd) + '<span class="text-sm muted"> gün</span></div><div class="card-sub mt-2">19 Haziran TYT · 20 Haziran AYT</div></div>' +
         '<div class="card"><div class="stat-lbl">TYT son net</div><div class="stat-num mt-1">' + tytNet + (p.tytHedef ? '<span class="text-sm muted"> / ' + Ly.esc(p.tytHedef) + '</span>' : '') + '</div><div class="bar mt-3"><i style="width:' + (p.tytHedef ? Math.min(100, tytNet / p.tytHedef * 100) : 0) + '%"></i></div></div>' +
@@ -1103,7 +1099,7 @@ Ly.pages.hedef = Object.assign({}, Ly.pages.hedef, {
           '<div class="field"><label class="label" for="prMotto">Kendi motivasyon cümlen</label><input id="prMotto" name="motto" maxlength="160" value="' + Ly.esc(p.motto || '') + '" placeholder="Bugün de çalışıyorum."></div>' +
           '<button class="btn" type="submit">' + Ly.icon('check') + 'Hedefleri kaydet</button></form>', {}) +
         '<div class="stack">' +
-          Ly.card('Konu ilerlemesi', '<div class="progress-mini mt-3"><div class="top"><span>Konu ilerlemesi</span><b>%' + konuPct + '</b></div><div class="bar"><i style="width:' + konuPct + '%"></i></div></div>') +
+          Ly.card('Konu ilerlemesi', '<div class="progress-mini mt-3"><div class="top"><span>TYT konu ilerlemesi</span><b>%' + tytPct + '</b></div><div class="bar"><i style="width:' + tytPct + '%"></i></div></div><div class="progress-mini mt-3"><div class="top"><span>AYT konu ilerlemesi</span><b>%' + aytPct + '</b></div><div class="bar"><i style="width:' + aytPct + '%"></i></div></div>') +
           Ly.card('Ders ilerlemesi', topics.map(t => '<div class="progress-mini" style="margin-bottom:10px"><div class="top"><span>' + Ly.esc(t.m.ders) + '</span><b>%' + t.pct + '</b></div><div class="bar"><i style="width:' + t.pct + '%"></i></div></div>').join('')) +
           Ly.card('Hedef notu', '<p class="field-hint">Hedefini her gün görmek motivasyonu artırır ama panik yaratabilir. Odaklanman gereken şey yarının 1 neti; ileriki sonuç değil.</p><button class="btn btn-soft btn-sm block mt-3" type="button" data-go="analiz">Netlerimi gör</button>') +
         '</div>' +
@@ -1116,7 +1112,7 @@ Ly.pages.hedef = Object.assign({}, Ly.pages.hedef, {
       const fd = new FormData(form);
       Object.assign(Ly.state.profil, {
         ad: String(fd.get('name') || '').trim(), alan: String(fd.get('alan') || 'SAY'),
-        universite: String(fd.get('uni') || '').trim(), bolum: String(fd.get('dept') || 'Tıp Fakültesi').trim(),
+        universite: String(fd.get('uni') || '').trim(), bolum: String(fd.get('dept') || '').trim(),
         hedefSiralama: String(fd.get('rank') || '').trim(), sinavTarihi: String(fd.get('exam') || '2027-06-19'),
         tytHedef: String(fd.get('tyt') || ''), aytHedef: String(fd.get('ayt') || ''),
         gunlukSoruHedef: Math.max(0, parseInt(fd.get('question'), 10) || 120),
