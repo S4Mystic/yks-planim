@@ -1025,8 +1025,17 @@ Ly.initShell = function () {
   const menuBtn = document.getElementById('menuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const menuClose = document.getElementById('menuCloseBtn');
-  const closeMobileMenu = () => { if (mobileMenu) mobileMenu.classList.add('hide'); };
-  if (menuBtn) menuBtn.addEventListener('click', () => { if (mobileMenu) mobileMenu.classList.remove('hide'); });
+  const openMobileMenu = () => { 
+    if (mobileMenu) mobileMenu.classList.add('open');
+    const overlay = document.getElementById('overlay');
+    if (overlay) overlay.classList.remove('hide');
+  };
+  const closeMobileMenu = () => { 
+    if (mobileMenu) mobileMenu.classList.remove('open');
+    const overlay = document.getElementById('overlay');
+    if (overlay) overlay.classList.add('hide');
+  };
+  if (menuBtn) menuBtn.addEventListener('click', openMobileMenu);
   if (menuClose) menuClose.addEventListener('click', closeMobileMenu);
   const fab = document.getElementById('fab');
   if (fab) fab.addEventListener('click', Ly.openQuickAdd);
@@ -1040,7 +1049,7 @@ Ly.initShell = function () {
     if (ev.key === 'Escape') Ly.closeSearch();
   });
   const overlay = document.getElementById('overlay');
-  if (overlay) overlay.addEventListener('click', () => { if (Ly.sheetEl && Ly.sheetEl._cancel) Ly.sheetEl._cancel(); Ly.closeSheet(); Ly.closeLightbox(); });
+  if (overlay) overlay.addEventListener('click', () => { closeMobileMenu(); if (Ly.sheetEl && Ly.sheetEl._cancel) Ly.sheetEl._cancel(); Ly.closeSheet(); Ly.closeLightbox(); });
   document.getElementById('sheetClose')?.addEventListener('click', () => { if (Ly.sheetEl && Ly.sheetEl._cancel) Ly.sheetEl._cancel(); Ly.closeSheet(); });
   document.getElementById('lightboxClose')?.addEventListener('click', Ly.closeLightbox);
   document.getElementById('lightbox')?.addEventListener('click', ev => { if (ev.target.id === 'lightbox') Ly.closeLightbox(); });

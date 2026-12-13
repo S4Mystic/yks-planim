@@ -41,6 +41,8 @@
     sentHashes: {},
     remoteHashes: {},
     renderTimer: null,
+    renderLocked: false,
+    lastRenderTime: 0,
     retryTimer: null,
     retryDelay: 2500
   };
@@ -192,10 +194,18 @@
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
       if (document.getElementById('aiPanel') && document.getElementById('aiPanel').classList.contains('open') && document.activeElement && document.activeElement.closest && document.activeElement.closest('#aiPanel')) return;
     }
+    // Aynı anda iki kez render yapmayı engelle
+    if (sync.renderLocked) return;
+    var now = Date.now();
+    if (!force && now - sync.lastRenderTime < 1500) return;
     clearTimeout(sync.renderTimer);
     sync.renderTimer = setTimeout(function () {
+      if (sync.renderLocked) return;
+      sync.renderLocked = true;
+      sync.lastRenderTime = Date.now();
       try { Ly.renderPage(); } catch (e) { console.warn('[Sync] Görünüm yenilenemedi', e); }
-    }, 120);
+      sync.renderLocked = false;
+    }, 400);
   }
 
   /* ---------- Uzak veri biçimleri ---------- */
@@ -386,6 +396,7 @@
     }
     if (sec.kind === 'program') {
       projectProgram(rmap);
+      if (Ly.rebuildTasks) Ly.rebuildTasks({ save: false });
       return;
     }
     if (sec.kind === 'array') {

@@ -751,8 +751,9 @@ html[data-theme="light"] .diag{background:rgba(16,24,40,.04)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important}
-.mobile-menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:rgba(6,7,12,.92);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);color:var(--text)}
+.mobile-menu{position:fixed;inset:0 auto 0 0;z-index:60;display:flex;flex-direction:column;background:rgba(6,7,12,.92);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);color:var(--text);width:min(82vw,380px);max-width:82vw;transform:translatex(-101%);transition:transform .32s var(--ease),visibility .32s;visibility:hidden}
 html[data-theme="light"] .mobile-menu{background:rgba(248,249,253,.94)}
+.mobile-menu.open{transform:none;visibility:visible}
 .mobile-menu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
 .mobile-menu .menu-title{font-weight:700;font-size:16px}
 .menu-list{overflow:auto;flex:1;padding:10px}
