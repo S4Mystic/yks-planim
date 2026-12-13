@@ -324,7 +324,7 @@ Ly.pages.analiz = Object.assign({}, Ly.pages.analiz, {
         '<div class="card"><div class="stat-lbl">En iyi</div><div class="stat-num mt-1">' + best + '</div><div class="card-sub mt-2">son ' + filtered.length + ' deneme</div></div>' +
         '<div class="card"><div class="stat-lbl">Doğru / yanlış</div><div class="stat-num mt-1">' + (latest ? Ly.examNet(latest).dogru + '<span class="text-sm muted"> / ' + Ly.examNet(latest).yanlis + '</span>' : '—') + '</div><div class="card-sub mt-2">son deneme</div></div>' +
       '</div>' +
-      '<div class="grid mt-4" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">' +
+      '<div class="grid grid-2 mt-4">' +
         Ly.card('Net gelişimi', last10.length ? '<div class="chart-wrap"><canvas id="examChart"></canvas></div><div class="legend"><span><i style="background:var(--accent)"></i>Net</span><span>Son ' + last10.length + ' deneme</span></div>' : Ly.empty('chart', 'Grafik için deneme yok', 'İlk denemeni ekle; net gelişimini burada takip et.', '<button class="btn btn-sm" type="button" data-new-exam>Deneme ekle</button>'), { right: latest ? '<span class="badge">' + Ly.esc(latest.ad) + '</span>' : '' }) +
         Ly.card('Ders ortalamaları', subjects.length ? '<div class="table-wrap"><table><thead><tr><th>Ders</th><th class="table-num">Ortalama Net</th></tr></thead><tbody>' + subjects.map(s => '<tr><td>' + Ly.esc(s.ders) + '</td><td class="table-num"><b class="' + (s.avg >= 10 ? 'text-good' : s.avg < 5 ? 'text-bad' : '') + '">' + s.avg + '</b></td></tr>').join('') + '</tbody></table></div><div class="field-hint mt-2">Tüm denemelerin ortalaması.</div>' : '<div class="field-hint">Ders bazında veri henüz yok.</div>') +
       '</div>' +
@@ -932,7 +932,7 @@ Ly.pages.takvim = Object.assign({}, Ly.pages.takvim, {
     const sel = Ly.eventsOn(selected);
     const osym = S.profil.sinavTarihi;
     return '<div class="page-head"><div><div class="page-title">Takvim</div><div class="page-sub">' + Ly.esc(Ly.fmtDay(today)) + ' · sınava ' + Math.max(0, Ly.examCountdown()) + ' gün</div></div><div class="actions"><button class="btn btn-soft btn-sm" type="button" data-cal-today>Bugün</button><button class="btn btn-sm" type="button" data-new-event>' + Ly.icon('plus', 'icon-sm') + 'Etkinlik</button></div></div>' +
-      '<div class="grid mt-2" style="grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr)">' +
+      '<div class="grid grid-2 mt-2">' +
         '<section class="card"><div class="cal-head"><button class="icon-btn sm" type="button" data-cal-prev aria-label="Önceki ay">' + Ly.icon('chevron-left', 'icon-sm') + '</button><div class="cal-month">' + Ly.esc(monthLabel) + '</div><button class="icon-btn sm" type="button" data-cal-next aria-label="Sonraki ay">' + Ly.icon('chevron-right', 'icon-sm') + '</button></div>' +
           '<div class="cal-grid">' + ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map(d => '<div class="cal-dow">' + d + '</div>').join('') + cal.cells.map(c => {
             const ev = Ly.eventsOn(c.ds);
@@ -1018,7 +1018,7 @@ Ly.pages.saglik = Object.assign({}, Ly.pages.saglik, {
     const last14 = Array.from({ length: 14 }, (_, i) => { const ds = Ly.addDays(Ly.today(), -13 + i); return { ...(Ly.healthRecord(ds) || { uyku: 0, mood: 0, stres: 0 }), ds }; });
     const moodRow = Ly.moodList.map(m => '<button class="mood-btn ' + ((+rec.mood || 0) === m.v ? 'active' : '') + '" type="button" data-mood="' + m.v + '" aria-label="Ruh hâli: ' + m.l + '" aria-pressed="' + ((+rec.mood || 0) === m.v) + '">' + m.e + '</button>').join('');
     return '<div class="page-head"><div><div class="page-title">Sağlık</div><div class="page-sub">Uyku, enerji ve ruh hâli netlerinin görünmez temeli</div></div><div class="actions"><span class="pill">' + Ly.icon('heart', 'icon-sm') + (Ly.healthAvg(7).count || 0) + '/7 gün kayıt</span></div></div>' +
-      '<div class="grid mt-2" style="grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)">' +
+      '<div class="grid grid-2 mt-2">' +
         '<div class="stack">' +
           Ly.card('Bugün nasılsın?', '<form id="healthForm" class="stack">' +
             '<div class="field"><span class="label">Ruh hâli</span><div class="mood-row" id="moodRow">' + moodRow + '</div><input type="hidden" name="mood" id="moodValue" value="' + (rec.mood || 3) + '"></div>' +
@@ -1089,7 +1089,7 @@ Ly.pages.hedef = Object.assign({}, Ly.pages.hedef, {
         '<div class="card"><div class="stat-lbl">AYT son net</div><div class="stat-num mt-1">' + aytNet + (p.aytHedef ? '<span class="text-sm muted"> / ' + Ly.esc(p.aytHedef) + '</span>' : '') + '</div><div class="bar mt-3"><i style="width:' + (p.aytHedef ? Math.min(100, aytNet / p.aytHedef * 100) : 0) + '%"></i></div></div>' +
         '<div class="card"><div class="stat-lbl">En iyi deneme</div><div class="stat-num mt-1">' + Math.max(tytNet, aytNet) + '</div><div class="card-sub mt-2">kayıtlı denemelerden</div></div>' +
       '</div>' +
-      '<div class="grid mt-4" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)">' +
+      '<div class="grid grid-2 mt-4">' +
         Ly.card('Hedef bilgileri', '<form id="targetForm" class="stack">' +
           '<div class="grid grid-2"><div class="field"><label class="label" for="prName">Adın</label><input id="prName" name="name" maxlength="60" value="' + Ly.esc(p.ad || '') + '" placeholder="Adın"></div><div class="field"><label class="label" for="prField">Alanın</label><select id="prField" name="alan">' + ['SAY', 'EA', 'SÖZ', 'DİL'].map(a => '<option ' + (p.alan === a ? 'selected' : '') + '>' + a + '</option>').join('') + '</select></div></div>' +
           '<div class="grid grid-2"><div class="field"><label class="label" for="prUni">Hedef üniversite</label><input id="prUni" name="uni" maxlength="90" value="' + Ly.esc(p.universite || '') + '" placeholder="Üniversiten"></div><div class="field"><label class="label" for="prDept">Hedef bölüm</label><input id="prDept" name="dept" maxlength="90" value="' + Ly.esc(p.bolum || '') + '" placeholder="Bölümün"></div></div>' +

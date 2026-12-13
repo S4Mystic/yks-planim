@@ -295,7 +295,7 @@ Ly.pages.bugun = Object.assign({}, Ly.pages.bugun, {
       '<div class="actions"><button class="btn btn-soft btn-sm" type="button" data-open-ai="true">' + Ly.icon('sparkles', 'icon-sm') + 'Ecoli AI’ya sor</button><button class="btn btn-sm" type="button" data-quick-add>' + Ly.icon('plus', 'icon-sm') + 'Hızlı ekle</button></div></div>' +
       '<div class="hero">' +
         '<div class="between wrap" style="align-items:flex-start">' +
-          '<div style="flex:1;min-width:230px"><span class="badge">' + Ly.icon('target', 'icon-sm') + ' 2027 · Hedefim</span>' +
+          '<div style="flex:1"><span class="badge">' + Ly.icon('target', 'icon-sm') + ' 2027 · Hedefim</span>' +
           '<div class="hero-title">' + (firstTime ? 'İlk adımı bugün at.' : 'Bugünü kazan.') + '</div>' +
           '<p class="hero-text mt-2">' + Ly.esc(q[0]) + '</p>' +
           '<div class="hero-actions"><button class="btn" type="button" data-start-focus>' + Ly.icon('timer') + 'Kronometre</button><button class="btn btn-soft" type="button" data-go="gorevler">' + Ly.icon('list') + 'Günün planı</button></div></div>' +
@@ -315,7 +315,7 @@ Ly.pages.bugun = Object.assign({}, Ly.pages.bugun, {
         '<div class="card"><div class="stat"><div class="stat-icon">' + Ly.icon('flame') + '</div><div><div class="stat-num">' + Ly.streak() + '<span class="text-sm muted"> gün</span></div><div class="stat-lbl">güncel seri</div></div></div><div class="card-sub mt-3">En iyi: ' + Ly.bestStreak() + ' gün</div></div>' +
         '<div class="card"><div class="stat"><div class="stat-icon">' + Ly.icon('sparkles') + '</div><div><div class="stat-num">' + Ly.sourceProgress(S.kaynaklar[0] || { toplamVideo: 0 }).pct + '<span class="text-sm muted">%</span></div><div class="stat-lbl">ilk kaynak</div></div></div><div class="card-sub mt-3">' + (aktifKaynaklar[0] ? Ly.esc(aktifKaynaklar[0].ad) : 'Kaynak ekle') + '</div></div>' +
       '</div>' +
-      '<div class="grid mt-4" style="grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)">' +
+      '<div class="grid grid-2 mt-4">' +
         '<div class="stack">' +
           Ly.card('Bugünün planı', (pending.length || done.length || overdue.length) ?
             (overdue.length ? '<div class="badge warn mb-2">' + Ly.icon('alert', 'icon-sm') + overdue.length + ' geciken görev</div>' : '') +
@@ -482,7 +482,7 @@ Ly.pages.kaynaklar = Object.assign({}, Ly.pages.kaynaklar, {
     const archived = (S.kaynaklar || []).filter(k => k.s === 1);
     const arr = gorunum === 'arsiv' ? archived : list;
     return '<div class="page-head"><div><div class="page-title">Kaynaklar</div><div class="page-sub">Video kampları, kitaplar ve bitirme temposu</div></div>' +
-      '<div class="actions"><div class="segmented" style="margin:0;grid-template-columns:1fr 1fr"><button type="button" class="' + (gorunum === 'aktif' ? 'active' : '') + '" data-go="kaynaklar">Aktif</button><button type="button" class="' + (gorunum === 'arsiv' ? 'active' : '') + '" data-route-go="kaynaklar?view=arsiv">Arşiv</button></div><button class="btn btn-sm" type="button" data-new-source>' + Ly.icon('plus', 'icon-sm') + 'Kaynak ekle</button></div></div>' +
+      '<div class="actions"><div class="segmented" style="margin:0"><button type="button" class="' + (gorunum === 'aktif' ? 'active' : '') + '" data-go="kaynaklar">Aktif</button><button type="button" class="' + (gorunum === 'arsiv' ? 'active' : '') + '" data-route-go="kaynaklar?view=arsiv">Arşiv</button></div><button class="btn btn-sm" type="button" data-new-source>' + Ly.icon('plus', 'icon-sm') + 'Kaynak ekle</button></div></div>' +
       (arr.length ? '<div class="grid grid-2">' + arr.map(k => {
         const p = Ly.sourceProgress(k);
         const next = Ly.nextVideo(k);
